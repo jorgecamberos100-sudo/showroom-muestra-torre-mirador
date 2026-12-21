@@ -282,7 +282,7 @@
     /* Disponibilidad */
     .disp { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: start; }
     .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .filtros button, .leyenda span {
+    .filtros button {
       min-height: 38px; padding: 0 16px;
       border: 1px solid var(--linea); border-radius: var(--pill);
       background: transparent; color: var(--tinta-2);
@@ -291,7 +291,7 @@
     .filtros button[aria-pressed="true"] { border-color: var(--tinta); background: var(--tinta); color: var(--lino); }
     .torre { display: grid; gap: 8px; padding: 22px; background: var(--lino); border: 1px solid var(--linea-suave); border-radius: var(--radio); }
     .piso { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 10px; }
-    .piso-num { color: var(--gris); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .piso-num { color: var(--gris); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
     .unidades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-height: 52px; }
     .unidad {
       display: grid; align-content: center;
@@ -384,7 +384,7 @@
       .plano-caja, .torre, .controles, .resultado, .ficha { padding: 20px; }
       .galeria { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; }
       .foto, .foto:first-child { grid-row: auto; aspect-ratio: 4 / 3; }
-      .piso { grid-template-columns: 44px 1fr; }
+      .piso { grid-template-columns: 52px 1fr; gap: 8px; }
       .unidades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .qr-grid { grid-template-columns: minmax(0, 1fr); max-width: 320px; margin: 0 auto; }
       .contacto { padding: 100px 0; }
@@ -747,7 +747,7 @@
   </script>
 
   <script type="module">
-    import { ANCHO, FONDO, ESPACIOS, MUROS, areaDe } from "./js/depa.js";
+    import { ANCHO, FONDO, ESPACIOS, MUROS, areaDe } from "./js/depa.js?v=20261221a";
     const svg = document.getElementById("plano");
     const ns = "http://www.w3.org/2000/svg";
     svg.setAttribute("viewBox", `-0.4 -0.4 ${ANCHO + 0.8} ${FONDO + 0.8}`);

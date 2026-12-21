@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { ANCHO, FONDO, ALTURA, ESPACIOS, PARADAS, MUROS, MUEBLES_BLOQUEO, espacioEn } from "./depa.js";
+import { ANCHO, FONDO, ALTURA, ESPACIOS, PARADAS, MUROS, MUEBLES_BLOQUEO, espacioEn } from "./depa.js?v=20261221a";
 
 const OJO = 1.6;
 const MARGEN = 0.32;
