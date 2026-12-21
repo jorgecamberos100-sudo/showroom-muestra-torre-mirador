@@ -369,7 +369,7 @@
         pre.textContent += t + "\n";
       }
       nota("webgl: " + ok + " / ua: " + navigator.userAgent);
-      if (!ok) fallar();
+      if (!ok && !/svg/.test(location.search)) fallar();
       window.addEventListener("error", function (e) {
         nota("error: " + (e.message || (e.target && (e.target.src || e.target.href)) || e));
         if (!document.getElementById("cargador").classList.contains("listo")) fallar();

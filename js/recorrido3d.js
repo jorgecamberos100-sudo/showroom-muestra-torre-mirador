@@ -8,24 +8,39 @@ const OJO = 1.6;
 const MARGEN = 0.32;
 
 const $ = (id) => document.getElementById(id);
-const lienzo = $("escena");
+let lienzo = $("escena");
+// Modo de revisión sin tarjeta gráfica: ?svg dibuja la escena en SVG, sin texturas ni sombras.
+const modoSVG = new URLSearchParams(location.search).has("svg");
 const cargador = $("cargador");
 const barraCarga = $("carga-barra");
 
 // ---------- Renderizador ----------
-const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+let renderer;
+if (modoSVG) {
+  const { SVGRenderer } = await import("three/addons/renderers/SVGRenderer.js");
+  renderer = new SVGRenderer();
+  renderer.domElement.id = "escena";
+  lienzo.replaceWith(renderer.domElement);
+  lienzo = renderer.domElement;
+} else {
+  renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+}
 
 const escena = new THREE.Scene();
 escena.background = new THREE.Color(0xdde3e6);
-const pmrem = new THREE.PMREMGenerator(renderer);
-escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-escena.environmentIntensity = 0.5;
+if (!modoSVG) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  escena.environmentIntensity = 0.5;
+} else {
+  escena.add(new THREE.AmbientLight(0xffffff, 0.9));
+}
 
 const camara = new THREE.PerspectiveCamera(72, 1, 0.05, 200);
 camara.rotation.order = "YXZ";
@@ -44,7 +59,7 @@ function lienzoTex(ancho, alto, dibujar, repetir) {
   dibujar(c.getContext("2d"), ancho, alto);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  t.anisotropy = renderer.capabilities ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 1;
   if (repetir) {
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
   }
@@ -715,7 +730,7 @@ lienzo.addEventListener("pointermove", (ev) => {
     const dy = ev.clientY - toque.y;
     if (Math.abs(dx) + Math.abs(dy) > 6) toque.movio = true;
     if (toque.movio) {
-      const k = 2.6 / lienzo.clientWidth;
+      const k = 2.6 / window.innerWidth;
       giro = toque.giro + dx * k;
       inclinacion = Math.max(-1.1, Math.min(0.9, toque.inc + dy * k));
       animacion = animacion && animacion.destGiro !== null ? { ...animacion, destGiro: null } : animacion;
@@ -883,9 +898,10 @@ function ocultarPista() {
 
 // ---------- Tamaño y ciclo ----------
 function ajustar() {
-  const w = lienzo.clientWidth;
-  const h = lienzo.clientHeight;
-  renderer.setSize(w, h, false);
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  if (modoSVG) renderer.setSize(w, h);
+  else renderer.setSize(w, h, false);
   camara.aspect = w / h;
   camara.fov = w < h ? 78 : 68;
   camara.updateProjectionMatrix();
@@ -894,6 +910,7 @@ window.addEventListener("resize", ajustar);
 ajustar();
 
 const reloj = new THREE.Clock();
+let ultimoSVG = 0;
 function cuadro() {
   const dt = Math.min(0.05, reloj.getDelta());
   if (modo === "caminar") {
@@ -942,7 +959,10 @@ function cuadro() {
     orbita.update();
   }
   aro.material.opacity = 0.55 + Math.sin(performance.now() / 220) * 0.25;
-  renderer.render(escena, camara);
+  if (!modoSVG || performance.now() - ultimoSVG > 700) {
+    renderer.render(escena, camara);
+    ultimoSVG = performance.now();
+  }
   requestAnimationFrame(cuadro);
 }
 
