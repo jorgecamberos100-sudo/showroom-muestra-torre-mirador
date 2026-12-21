@@ -3,365 +3,376 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#14110d">
   <meta name="robots" content="noindex, nofollow">
-  <title>Recorrido — Torre Mirador — Muestra | VDM</title>
+  <title>Recorrido 3D — Torre Mirador — Muestra | VDM</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
   <style>
     :root {
-      --obsidian: #000000;
-      --carbon: #1d1d1f;
-      --graphite: #0e0e0e;
-      --porcelana: #f5f5f7;
-      --ash: #86868b;
-      --azul: #0071e3;
-      --enlace: #2997ff;
-      --hairline: rgba(255, 255, 255, 0.12);
-      --hairline-suave: rgba(255, 255, 255, 0.07);
-      --radio-pill: 999px;
-      --fuente: "SF Pro Display", "SF Pro Text", "Inter", -apple-system,
-        BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-      color-scheme: dark;
+      --tinta: #14110d;
+      --lino: #fbf8f3;
+      --gris: #b9b0a4;
+      --bronce: #c08a55;
+      --vidrio: rgba(20, 17, 13, 0.62);
+      --pill: 999px;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
+      --sans: "SF Pro Text", "Inter", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html,
-    body {
+    html, body {
       height: 100%;
-    }
-
-    body {
       margin: 0;
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      height: 100dvh;
       overflow: hidden;
-      background: var(--obsidian);
-      color: var(--porcelana);
-      font-family: var(--fuente);
-      font-size: 16px;
-      line-height: 1.45;
-      letter-spacing: -0.01em;
+      background: var(--tinta);
+      color: var(--lino);
+      font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
 
-    a {
-      color: var(--enlace);
-      text-decoration: none;
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible { outline: 2px solid var(--bronce); outline-offset: 3px; }
+
+    #escena {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
     }
 
-    :focus-visible {
-      outline: 2px solid var(--enlace);
-      outline-offset: 3px;
+    #escena.arrastrando { cursor: grabbing; }
+
+    .cristal {
+      background: var(--vidrio);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    /* ---------- Barra superior ---------- */
-    .barra {
-      flex: 0 0 auto;
+    /* Barra superior */
+    .arriba {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      left: 12px;
+      right: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: calc(10px + env(safe-area-inset-top)) 20px 10px;
-      background: var(--carbon);
-      border-bottom: 1px solid var(--hairline-suave);
+      gap: 10px;
+      pointer-events: none;
     }
 
-    .volver {
+    .arriba > * { pointer-events: auto; }
+
+    .pildora {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 40px;
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-
-    .muestra {
-      color: var(--ash);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      text-align: right;
-    }
-
-    .muestra strong {
-      color: var(--porcelana);
-      font-weight: 600;
-    }
-
-    /* ---------- Vista del espacio ---------- */
-    .escenario {
-      position: relative;
-      flex: 1 1 auto;
-      min-height: 0;
-    }
-
-    .vista {
-      height: 100%;
-      overflow-x: auto;
-      overflow-y: hidden;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      cursor: grab;
-      touch-action: pan-x;
-    }
-
-    .vista::-webkit-scrollbar {
-      display: none;
-    }
-
-    .vista.arrastrando {
-      cursor: grabbing;
-    }
-
-    .vista img {
-      display: block;
-      height: 100%;
-      width: auto;
-      min-width: calc(100vw + 160px);
-      max-width: none;
-      object-fit: cover;
-      user-select: none;
-      -webkit-user-drag: none;
-      transition: opacity 0.35s ease;
-    }
-
-    .vista img.cargando {
-      opacity: 0;
-    }
-
-    .etiqueta {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      padding: 8px 16px;
-      border-radius: var(--radio-pill);
-      background: rgba(0, 0, 0, 0.55);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      font-size: 0.95rem;
-      font-weight: 600;
-      pointer-events: none;
-    }
-
-    .pista {
-      position: absolute;
-      left: 50%;
-      bottom: 22px;
-      transform: translateX(-50%);
-      padding: 10px 18px;
-      border-radius: var(--radio-pill);
-      background: rgba(0, 0, 0, 0.6);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      font-size: 0.88rem;
-      white-space: nowrap;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-
-    .pista.oculta {
-      opacity: 0;
-    }
-
-    /* ---------- Controles ---------- */
-    .controles {
-      flex: 0 0 auto;
-      padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
-      background: var(--carbon);
-      border-top: 1px solid var(--hairline-suave);
-    }
-
-    .fila {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .flecha {
-      flex: 0 0 auto;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--hairline);
-      border-radius: 50%;
-      background: var(--graphite);
-      color: var(--porcelana);
-      font-size: 1.2rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .espacios {
-      display: flex;
-      gap: 6px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .espacios::-webkit-scrollbar {
-      display: none;
-    }
-
-    .espacios button {
-      min-height: 40px;
+      gap: 8px;
+      min-height: 42px;
       padding: 0 16px;
-      border: 1px solid var(--hairline);
-      border-radius: var(--radio-pill);
-      background: transparent;
-      color: var(--porcelana);
-      font-family: inherit;
+      border-radius: var(--pill);
       font-size: 0.9rem;
+      font-weight: 500;
       white-space: nowrap;
+    }
+
+    button.pildora {
+      font-family: inherit;
+      color: var(--lino);
       cursor: pointer;
     }
 
-    .espacios button[aria-current="true"] {
-      border-color: var(--azul);
-      background: var(--azul);
-      color: #ffffff;
-    }
-
-    .nota {
-      margin: 10px 0 0;
-      color: var(--ash);
-      font-size: 0.72rem;
+    .titulo {
+      display: grid;
+      line-height: 1.15;
       text-align: center;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .vista img,
-      .pista {
-        transition: none;
-      }
+    .titulo strong {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+
+    .titulo span {
+      color: var(--gris);
+      font-size: 0.75rem;
+    }
+
+    /* Minimapa */
+    #minimapa {
+      position: fixed;
+      top: calc(66px + env(safe-area-inset-top));
+      right: 12px;
+      width: 132px;
+      height: auto;
+      padding: 8px;
+      border-radius: 14px;
+      overflow: visible;
+    }
+
+    #minimapa rect {
+      fill: rgba(255, 255, 255, 0.08);
+      stroke: rgba(255, 255, 255, 0.55);
+      stroke-width: 0.08;
+      cursor: pointer;
+      transition: fill 0.2s ease;
+    }
+
+    #minimapa rect.activo { fill: rgba(192, 138, 85, 0.55); }
+
+    #minimapa #yo circle { fill: #ffffff; }
+    #minimapa #yo .cono { fill: rgba(255, 255, 255, 0.35); }
+
+    /* Abajo */
+    .abajo {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0 12px calc(12px + env(safe-area-inset-bottom));
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      pointer-events: none;
+    }
+
+    .abajo > * { pointer-events: auto; }
+
+    .lugar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #espacio-actual {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+    }
+
+    #ver-foto {
+      min-height: 36px;
+      padding: 0 14px;
+      font-size: 0.82rem;
+    }
+
+    #paradas {
+      display: flex;
+      gap: 6px;
+      max-width: 100%;
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+      overflow-x: auto;
+      border-radius: var(--pill);
+      scrollbar-width: none;
+    }
+
+    #paradas::-webkit-scrollbar { display: none; }
+
+    #paradas button {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: var(--pill);
+      background: transparent;
+      color: var(--lino);
+      font-family: inherit;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    #paradas button[aria-current="true"] {
+      background: var(--lino);
+      color: var(--tinta);
+    }
+
+    .aviso {
+      margin: 0;
+      color: rgba(251, 248, 243, 0.7);
+      font-size: 0.68rem;
+      text-align: center;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    #pista {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    #pista.oculta { opacity: 0; }
+
+    body.en-maqueta #pista,
+    body.en-maqueta #minimapa { display: none; }
+
+    /* Cargando */
+    #cargador {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-content: center;
+      gap: 18px;
+      background: var(--tinta);
+      text-align: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #cargador.listo { opacity: 0; visibility: hidden; }
+
+    #cargador strong {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+    }
+
+    .carga {
+      width: 180px;
+      height: 2px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+
+    #carga-barra {
+      width: 8%;
+      height: 100%;
+      background: var(--bronce);
+      transition: width 0.3s ease;
+    }
+
+    #sin-3d {
+      display: none;
+      color: var(--gris);
+      max-width: 30ch;
+      font-size: 0.9rem;
+    }
+
+    #sin-3d a { color: var(--bronce); text-decoration: underline; }
+
+    /* Foto del render */
+    #visor-foto {
+      width: min(96vw, 1100px);
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      background: var(--tinta);
+      color: var(--lino);
+      overflow: hidden;
+    }
+
+    #visor-foto::backdrop { background: rgba(0, 0, 0, 0.75); }
+
+    #visor-foto img { display: block; width: 100%; height: auto; }
+
+    .visor-pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+    }
+
+    #cerrar-foto {
+      min-height: 38px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--pill);
+      background: transparent;
+      color: var(--lino);
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    @media (max-width: 560px) {
+      .titulo { display: none; }
+      #minimapa { width: 104px; }
     }
   </style>
 </head>
 <body>
+  <canvas id="escena" aria-label="Recorrido 3D del departamento. Arrastra para mirar y toca el piso para caminar."></canvas>
 
-  <header class="barra">
-    <a class="volver" href="./">‹ Torre Mirador</a>
-    <p class="muestra"><strong>MUESTRA</strong> · proyecto ficticio</p>
+  <div id="cargador" role="status">
+    <strong>Torre Mirador</strong>
+    <div class="carga"><div id="carga-barra"></div></div>
+    <span id="cargando-texto">Preparando el recorrido 3D…</span>
+    <p id="sin-3d">Tu navegador no pudo abrir el recorrido 3D. Puedes ver <a href="./#titulo-espacios">las fotos de cada espacio</a>.</p>
+  </div>
+
+  <header class="arriba">
+    <a class="pildora cristal" href="./">‹ Torre Mirador</a>
+    <div class="titulo"><strong>Recorrido 3D</strong><span>Departamento de 2 recámaras · muestra</span></div>
+    <button class="pildora cristal" id="modo" type="button">Ver maqueta</button>
   </header>
 
-  <main class="escenario" aria-labelledby="nombre-espacio">
-    <div class="vista" id="vista" tabindex="0" aria-label="Vista del espacio. Desliza para mirar alrededor.">
-      <img id="foto" src="assets/render-sala.jpg" alt="Sala de Torre Mirador, render de muestra" draggable="false">
-    </div>
-    <p class="etiqueta" id="nombre-espacio" aria-live="polite">Sala · 1 de 3</p>
-    <p class="pista" id="pista">Desliza para mirar alrededor</p>
-  </main>
+  <svg id="minimapa" class="cristal" role="img" aria-label="Plano: toca un espacio para ir ahí"></svg>
 
-  <nav class="controles" aria-label="Espacios del departamento">
-    <div class="fila">
-      <button class="flecha" id="anterior" type="button" aria-label="Espacio anterior">‹</button>
-      <ul class="espacios" id="espacios"></ul>
-      <button class="flecha" id="siguiente" type="button" aria-label="Espacio siguiente">›</button>
+  <p id="pista" class="cristal">Arrastra para mirar alrededor<br>Toca el piso para caminar</p>
+
+  <nav class="abajo" aria-label="Espacios del departamento">
+    <div class="lugar">
+      <span id="espacio-actual" aria-live="polite"></span>
+      <button class="pildora cristal" id="ver-foto" type="button" hidden>Ver foto del render</button>
     </div>
-    <p class="nota">Renders conceptuales de muestra (generados con IA)</p>
+    <ul id="paradas" class="cristal"></ul>
+    <p class="aviso">Recreación 3D ilustrativa hecha a partir de los renders del proyecto. Muestra ficticia.</p>
   </nav>
 
+  <dialog id="visor-foto">
+    <img id="foto-grande" alt="">
+    <div class="visor-pie">
+      <span id="foto-titulo"></span>
+      <button id="cerrar-foto" type="button">Cerrar</button>
+    </div>
+  </dialog>
+
   <script>
+    // Si el navegador no puede con 3D o falla la carga, se ofrece la galería de fotos.
     (function () {
-      var espacios = [
-        { id: "sala", nombre: "Sala", foto: "assets/render-sala.jpg", alt: "Sala de Torre Mirador, render de muestra" },
-        { id: "cocina", nombre: "Cocina", foto: "assets/render-cocina.jpg", alt: "Cocina de Torre Mirador, render de muestra" },
-        { id: "recamara", nombre: "Recámara principal", foto: "assets/render-recamara.jpg", alt: "Recámara principal de Torre Mirador, render de muestra" }
-      ];
-
-      var vista = document.getElementById("vista");
-      var foto = document.getElementById("foto");
-      var nombre = document.getElementById("nombre-espacio");
-      var pista = document.getElementById("pista");
-      var lista = document.getElementById("espacios");
-      var botones = [];
-      var actual = -1;
-
-      espacios.forEach(function (espacio, i) {
-        var li = document.createElement("li");
-        var b = document.createElement("button");
-        b.type = "button";
-        b.textContent = espacio.nombre;
-        b.addEventListener("click", function () { mostrar(i); });
-        li.appendChild(b);
-        lista.appendChild(li);
-        botones.push(b);
-      });
-
-      function centrar() {
-        vista.scrollLeft = Math.max(0, (vista.scrollWidth - vista.clientWidth) / 2);
+      var c = document.createElement("canvas");
+      var ok = !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+      function fallar() {
+        document.getElementById("cargando-texto").style.display = "none";
+        document.getElementById("sin-3d").style.display = "block";
+        document.querySelector(".carga").style.display = "none";
       }
-
-      function mostrar(i) {
-        i = (i + espacios.length) % espacios.length;
-        if (i === actual) return;
-        actual = i;
-        var espacio = espacios[i];
-        nombre.textContent = espacio.nombre + " · " + (i + 1) + " de " + espacios.length;
-        botones.forEach(function (b, j) { b.setAttribute("aria-current", j === i ? "true" : "false"); });
-        botones[i].scrollIntoView({ block: "nearest", inline: "nearest" });
-        if (history.replaceState) history.replaceState(null, "", "#" + espacio.id);
-        if (foto.getAttribute("src") === espacio.foto && foto.complete) {
-          centrar();
-          return;
-        }
-        foto.classList.add("cargando");
-        foto.alt = espacio.alt;
-        foto.src = espacio.foto;
-      }
-
-      foto.addEventListener("load", function () {
-        centrar();
-        foto.classList.remove("cargando");
+      if (!ok) fallar();
+      window.addEventListener("error", function (e) {
+        if (!document.getElementById("cargador").classList.contains("listo")) fallar();
       });
-
-      document.getElementById("anterior").addEventListener("click", function () { mostrar(actual - 1); });
-      document.getElementById("siguiente").addEventListener("click", function () { mostrar(actual + 1); });
-
-      // Con el mouse también se puede arrastrar para mirar alrededor.
-      var arrastre = null;
-      vista.addEventListener("pointerdown", function (e) {
-        if (e.pointerType !== "mouse" || e.button !== 0) return;
-        arrastre = { x: e.clientX, inicio: vista.scrollLeft };
-        vista.classList.add("arrastrando");
-        vista.setPointerCapture(e.pointerId);
-      });
-      vista.addEventListener("pointermove", function (e) {
-        if (!arrastre) return;
-        vista.scrollLeft = arrastre.inicio - (e.clientX - arrastre.x);
-      });
-      function soltar() {
-        arrastre = null;
-        vista.classList.remove("arrastrando");
-      }
-      vista.addEventListener("pointerup", soltar);
-      vista.addEventListener("pointercancel", soltar);
-
-      var inicioScroll = null;
-      vista.addEventListener("scroll", function () {
-        if (inicioScroll === null) { inicioScroll = vista.scrollLeft; return; }
-        if (Math.abs(vista.scrollLeft - inicioScroll) > 30) pista.classList.add("oculta");
-      }, { passive: true });
-
-      window.addEventListener("resize", centrar);
-
-      var desdeEnlace = espacios.map(function (e) { return e.id; }).indexOf(location.hash.slice(1));
-      mostrar(desdeEnlace >= 0 ? desdeEnlace : 0);
-      if (foto.complete && foto.naturalWidth) centrar();
-
-      // Precarga los demás espacios para que el cambio sea inmediato.
-      window.addEventListener("load", function () {
-        espacios.forEach(function (e) { var img = new Image(); img.src = e.foto; });
-      });
+      setTimeout(function () {
+        if (!window.__recorrido3d) fallar();
+      }, 15000);
     })();
+  </script>
+  <script type="module">
+    import "./js/recorrido3d.js";
+    window.__recorrido3d = true;
   </script>
 </body>
 </html>
