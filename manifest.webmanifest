@@ -1,0 +1,16 @@
+{
+  "name": "Torre Mirador — Muestra VDM",
+  "short_name": "Torre Mirador",
+  "description": "Muestra de showroom inmobiliario con recorrido 3D, plano, disponibilidad y plan de pagos.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14110d",
+  "theme_color": "#14110d",
+  "icons": [
+    { "src": "icons/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

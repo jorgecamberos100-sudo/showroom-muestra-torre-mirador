@@ -8,7 +8,7 @@ export const ALTURA = 2.7;
 
 export const ESPACIOS = [
   { id: "sala", nombre: "Sala-comedor", x0: 0, z0: 0, x1: 5.4, z1: 4.4,
-    vista: { x: 3.9, z: 4.15, giro: 0.55 }, render: "assets/render-sala.jpg" },
+    vista: { x: 4.6, z: 4.15, giro: 0.7 }, render: "assets/render-sala.jpg" },
   { id: "cocina", nombre: "Cocina", x0: 0, z0: 4.4, x1: 3.4, z1: 7.4,
     vista: { x: 4.3, z: 4.3, giro: 2.2 }, render: "assets/render-cocina.jpg" },
   { id: "vestibulo", nombre: "Vestíbulo", x0: 3.4, z0: 4.4, x1: 5.4, z1: 7.4,
@@ -16,7 +16,7 @@ export const ESPACIOS = [
   { id: "recamara", nombre: "Recámara principal", x0: 5.4, z0: 0, x1: 10.8, z1: 3.8,
     vista: { x: 6.1, z: 3.3, giro: -0.62 }, render: "assets/render-recamara.jpg" },
   { id: "recamara2", nombre: "Recámara 2", x0: 7.4, z0: 3.8, x1: 10.8, z1: 7.4,
-    vista: { x: 7.75, z: 4.55, giro: -2.2 } },
+    vista: { x: 7.85, z: 4.3, giro: -2.0 } },
   { id: "pasillo", nombre: "Pasillo", x0: 5.4, z0: 3.8, x1: 7.4, z1: 5.6,
     vista: { x: 6.4, z: 4.9, giro: 0 } },
   { id: "bano", nombre: "Baño", x0: 5.4, z0: 5.6, x1: 7.4, z1: 7.4,
@@ -61,7 +61,8 @@ export const MUROS = [
 export const MUEBLES_BLOQUEO = [
   { x0: 0.15, z0: 1.6, x1: 1.15, z1: 4.1 },   // sofá
   { x0: 1.35, z0: 2.0, x1: 2.55, z1: 2.8 },   // mesa de centro
-  { x0: 3.6, z0: 2.6, x1: 4.9, z1: 3.9 },     // comedor
+  { x0: 3.35, z0: 0.6, x1: 5.25, z1: 2.5 },    // comedor
+  { x0: 2.6, z0: 2.5, x1: 3.6, z1: 3.5 },     // sillón
   { x0: 0.85, z0: 4.95, x1: 3.05, z1: 6.0 },  // isla
   { x0: 0.1, z0: 6.6, x1: 3.4, z1: 7.4 },     // cocineta
   { x0: 0.1, z0: 4.5, x1: 0.8, z1: 7.4 },     // barra lateral

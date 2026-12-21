@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14110d">
   <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icono-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Torre Mirador">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Torre Mirador — Muestra | VDM</title>
   <meta name="description" content="Muestra de showroom inmobiliario creada por VDM: recorrido 3D, plano, disponibilidad y plan de pagos.">
   <link rel="preload" as="image" href="assets/render-sala.jpg">
@@ -15,7 +22,7 @@
       --lino: #fbf8f3;
       --tinta: #14110d;
       --tinta-2: #4a433a;
-      --gris: #857b6f;
+      --gris: #6c6358;
       --bronce: #9a6a3a;
       --bronce-claro: #e3c39c;
       --verde: #3f6b3a;
@@ -113,7 +120,7 @@
 
     /* Aviso y navegación */
     .aviso {
-      padding: 8px 20px;
+      padding: calc(8px + env(safe-area-inset-top)) 20px 8px;
       background: var(--tinta);
       color: rgba(251, 248, 243, 0.7);
       font-size: 11.5px;
@@ -283,7 +290,7 @@
     .disp { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: start; }
     .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
     .filtros button {
-      min-height: 38px; padding: 0 16px;
+      min-height: 44px; padding: 0 18px;
       border: 1px solid var(--linea); border-radius: var(--pill);
       background: transparent; color: var(--tinta-2);
       font: 400 0.86rem var(--sans); cursor: pointer;
@@ -395,7 +402,7 @@
       html { scroll-behavior: auto; }
       .portada > img { animation: none; }
       .aparece { opacity: 1; transform: none; transition: none; }
-      * { transition: none !important; }
+      .tour-foto img, .foto img, .unidad { transition: none; }
     }
   </style>
 </head>
@@ -747,7 +754,7 @@
   </script>
 
   <script type="module">
-    import { ANCHO, FONDO, ESPACIOS, MUROS, areaDe } from "./js/depa.js?v=20261221a";
+    import { ANCHO, FONDO, ESPACIOS, MUROS, areaDe } from "./js/depa.js?v=20261221b";
     const svg = document.getElementById("plano");
     const ns = "http://www.w3.org/2000/svg";
     svg.setAttribute("viewBox", `-0.4 -0.4 ${ANCHO + 0.8} ${FONDO + 0.8}`);
