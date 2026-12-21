@@ -72,6 +72,8 @@ let giro = 0;
 let inclinacion = -0.06;
 let modo = "caminar"; // o "maqueta"
 let animacion = null;
+// Mientras la persona no camine por su cuenta, se muestra el espacio que eligió en los botones.
+let paradaFija = true;
 
 const orbita = new OrbitControls(camara, renderer.domElement);
 orbita.enabled = false;
@@ -137,6 +139,7 @@ function ir(destX, destZ, destGiro = null, duracion = 900) {
 function irAEspacio(id) {
   const e = ESPACIO_POR_ID[id];
   if (!e) return;
+  paradaFija = true;
   if (modo === "maqueta") ponerModo("caminar", e);
   else ir(e.vista.x, e.vista.z, e.vista.giro, 1300);
   marcarActivo(id);
@@ -207,6 +210,7 @@ function soltar(ev) {
   if (p && caminable(p.x, p.z)) {
     aro.position.set(p.x, 0.012, p.z);
     aro.visible = true;
+    paradaFija = false;
     ir(p.x, p.z, null, Math.min(1600, 450 + Math.hypot(p.x - pos.x, p.z - pos.z) * 260));
     ocultarPista();
   }
@@ -401,6 +405,7 @@ function cuadro() {
         const cos = Math.cos(giro);
         const nx = pos.x + (fx * cos + fz * sin) * v;
         const nz = pos.z + (-fx * sin + fz * cos) * v;
+        paradaFija = false;
         if (caminable(nx, nz)) {
           pos.x = nx;
           pos.z = nz;
@@ -411,7 +416,7 @@ function cuadro() {
     camara.position.copy(pos);
     camara.rotation.set(inclinacion, giro, 0);
     const e = espacioEn(pos.x, pos.z);
-    if (e) marcarActivo(e.id);
+    if (e && !paradaFija) marcarActivo(e.id);
     actualizarMinimapa();
   } else {
     orbita.update();
