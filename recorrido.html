@@ -361,10 +361,20 @@
         document.getElementById("sin-3d").style.display = "block";
         document.querySelector(".carga").style.display = "none";
       }
+      var diag = /diag/.test(location.search);
+      function nota(t) {
+        if (!diag) return;
+        var pre = document.getElementById("diag") || document.body.appendChild(Object.assign(document.createElement("pre"), { id: "diag" }));
+        pre.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:20;white-space:pre-wrap;font-size:11px;color:#fff;background:#000c;padding:8px";
+        pre.textContent += t + "\n";
+      }
+      nota("webgl: " + ok + " / ua: " + navigator.userAgent);
       if (!ok) fallar();
       window.addEventListener("error", function (e) {
+        nota("error: " + (e.message || (e.target && (e.target.src || e.target.href)) || e));
         if (!document.getElementById("cargador").classList.contains("listo")) fallar();
-      });
+      }, true);
+      window.addEventListener("unhandledrejection", function (e) { nota("promesa: " + (e.reason && (e.reason.stack || e.reason.message) || e.reason)); });
       setTimeout(function () {
         if (!window.__recorrido3d) fallar();
       }, 15000);

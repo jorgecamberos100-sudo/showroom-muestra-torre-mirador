@@ -3,1091 +3,830 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#14110d">
   <meta name="robots" content="noindex, nofollow">
   <title>Torre Mirador — Muestra | VDM</title>
+  <meta name="description" content="Muestra de showroom inmobiliario creada por VDM: recorrido 3D, plano, disponibilidad y plan de pagos.">
+  <link rel="preload" as="image" href="assets/render-sala.jpg">
   <style>
     :root {
-      --obsidian: #000000;
-      --carbon: #1d1d1f;
-      --graphite: #0e0e0e;
-      --porcelana: #f5f5f7;
-      --ash: #86868b;
-      --azul: #0071e3;
-      --azul-hover: #0077ed;
-      --enlace: #2997ff;
-      --hairline: rgba(255, 255, 255, 0.12);
-      --hairline-suave: rgba(255, 255, 255, 0.07);
-      --radio: 28px;
-      --radio-pill: 999px;
-      --fuente: "SF Pro Display", "SF Pro Text", "Inter", -apple-system,
-        BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-      color-scheme: dark;
+      --marfil: #f6f1ea;
+      --arena: #ece3d6;
+      --lino: #fbf8f3;
+      --tinta: #14110d;
+      --tinta-2: #4a433a;
+      --gris: #857b6f;
+      --bronce: #9a6a3a;
+      --bronce-claro: #e3c39c;
+      --verde: #3f6b3a;
+      --linea: rgba(20, 17, 13, 0.12);
+      --linea-suave: rgba(20, 17, 13, 0.07);
+      --radio: 24px;
+      --pill: 999px;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", serif;
+      --sans: "SF Pro Text", "Inter", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+      color-scheme: light;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       -webkit-text-size-adjust: 100%;
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
     }
 
     body {
       margin: 0;
-      background: var(--obsidian);
-      color: var(--porcelana);
-      font-family: var(--fuente);
+      background: var(--marfil);
+      color: var(--tinta);
+      font-family: var(--sans);
       font-size: 16px;
-      line-height: 1.55;
-      letter-spacing: -0.01em;
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
       -webkit-tap-highlight-color: transparent;
     }
 
-    h1,
-    h2,
-    p,
-    figure {
-      margin: 0;
-    }
+    h1, h2, h3, p, figure, ul, dl, dd { margin: 0; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--bronce); outline-offset: 3px; }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
+    .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-    a {
-      color: var(--enlace);
-      text-decoration: none;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--enlace);
-      outline-offset: 4px;
-    }
-
-    ::selection {
-      background: rgba(0, 113, 227, 0.45);
-      color: #ffffff;
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* ---------- Banner de muestra ---------- */
-    .banner {
-      background: var(--carbon);
-      border-bottom: 1px solid var(--hairline-suave);
-      padding: 12px 20px;
-      text-align: center;
-    }
-
-    .banner p {
-      max-width: 900px;
-      margin: 0 auto;
-      color: var(--ash);
-      font-size: 12px;
-      line-height: 1.5;
-      letter-spacing: 0.01em;
-    }
-
-    .banner strong {
-      color: var(--porcelana);
+    .eyebrow {
+      color: var(--bronce);
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      padding: 92px 0 0;
-      background: var(--obsidian);
-    }
-
-    .hero-texto {
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: clamp(3rem, 8vw, 5.5rem);
-      font-weight: 600;
-      line-height: 0.98;
-      letter-spacing: -0.045em;
-      text-wrap: balance;
-    }
-
-    .hero-sub {
-      max-width: 660px;
-      margin: 22px auto 0;
-      color: var(--ash);
-      font-size: clamp(1rem, 2.3vw, 1.28rem);
-      line-height: 1.45;
-      letter-spacing: -0.012em;
-      text-wrap: balance;
-    }
-
-    .media {
-      position: relative;
-      overflow: hidden;
-      background: var(--carbon);
-      border: 1px solid var(--hairline-suave);
-      border-radius: var(--radio);
-    }
-
-    .media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-media {
-      margin-top: 58px;
-      aspect-ratio: 16 / 9;
-    }
-
-    /* ---------- Secciones ---------- */
-    .seccion {
-      padding: 104px 0;
-    }
-
-    .seccion-head {
-      margin-bottom: 42px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
     }
 
     h2 {
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
-      font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: -0.032em;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
       text-wrap: balance;
     }
 
-    .band {
-      background: var(--carbon);
-      border-top: 1px solid var(--hairline-suave);
-      border-bottom: 1px solid var(--hairline-suave);
-    }
+    .lead { max-width: 54ch; color: var(--tinta-2); font-size: 1.06rem; }
 
-    /* ---------- Recorrido ---------- */
-    .recorrido-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 40px;
-      padding: 44px;
-      background: var(--graphite);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radio);
-    }
+    .seccion { padding: 120px 0; }
+    .seccion-head { display: grid; gap: 14px; margin-bottom: 52px; }
+    .fondo-arena { background: var(--arena); }
 
-    .recorrido-card h2 {
-      margin-bottom: 14px;
-    }
-
-    .recorrido-texto {
-      max-width: 60ch;
-      color: var(--ash);
-      font-size: 1.02rem;
-      line-height: 1.55;
-    }
-
-    /* ---------- Botones ---------- */
+    /* Botones */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 50px;
-      padding: 0 30px;
-      border: 0;
-      border-radius: var(--radio-pill);
-      background: var(--azul);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 500;
-      line-height: 1.2;
-      letter-spacing: -0.012em;
-      text-align: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 28px;
+      border: 1px solid transparent;
+      border-radius: var(--pill);
+      background: var(--tinta);
+      color: var(--lino);
+      font: 500 0.98rem/1.2 var(--sans);
       text-decoration: none;
       white-space: nowrap;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.06s ease;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.06s ease;
+    }
+    .btn:hover { background: #2c251d; }
+    .btn:active { transform: scale(0.98); }
+    .btn-claro { background: var(--lino); color: var(--tinta); }
+    .btn-claro:hover { background: #ffffff; }
+    .btn-borde { background: transparent; border-color: rgba(251, 248, 243, 0.6); color: var(--lino); }
+    .btn-borde:hover { background: rgba(251, 248, 243, 0.12); }
+    .btn-linea { background: transparent; border-color: var(--linea); color: var(--tinta); }
+    .btn-linea:hover { background: rgba(20, 17, 13, 0.04); }
+    .icono-play {
+      width: 0; height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 10px solid currentColor;
     }
 
-    .btn:hover,
-    .btn:focus-visible {
-      background: var(--azul-hover);
-      color: #ffffff;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-grande {
-      min-height: 60px;
-      padding: 0 46px;
-      font-size: 1.08rem;
-    }
-
-    /* ---------- Renders ---------- */
-    .renders-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .render .media {
-      aspect-ratio: 4 / 3;
-    }
-
-    .render figcaption {
-      margin-top: 14px;
-      color: var(--ash);
-      font-size: 0.9rem;
-      letter-spacing: -0.005em;
-    }
-
-    .nota-ia {
-      margin-top: 28px;
-      color: var(--ash);
-      font-size: 0.78rem;
-      line-height: 1.5;
-    }
-
-    /* ---------- Disponibilidad ---------- */
-    .tabla-wrap {
-      width: 100%;
-    }
-
-    .tabla {
-      width: 100%;
-      border-collapse: collapse;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tabla thead th {
-      padding: 0 14px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      color: var(--ash);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    .tabla tbody td {
-      padding: 18px 14px;
-      border-bottom: 1px solid var(--hairline-suave);
-      color: var(--porcelana);
-      font-size: 0.95rem;
-      text-align: left;
-    }
-
-    .tabla tbody tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .tabla tbody tr {
-      transition: background 0.15s ease;
-    }
-
-    .tabla tbody tr:hover {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .tabla tbody tr {
-      scroll-margin-top: 96px;
-    }
-
-    .tabla tbody tr:target,
-    .tabla tbody tr:target:hover {
-      background: rgba(0, 113, 227, 0.16);
-      box-shadow: inset 3px 0 0 var(--azul);
-    }
-
-    .tabla .celda-unidad {
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-
-    .tabla .celda-precio {
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .tabla th:nth-child(2),
-    .tabla td:nth-child(2) {
+    /* Aviso y navegación */
+    .aviso {
+      padding: 8px 20px;
+      background: var(--tinta);
+      color: rgba(251, 248, 243, 0.7);
+      font-size: 11.5px;
       text-align: center;
     }
+    .aviso strong { color: var(--lino); letter-spacing: 0.1em; }
 
-    .tabla th:nth-child(4),
-    .tabla td:nth-child(4) {
-      text-align: center;
-    }
-
-    .tabla th:nth-child(5),
-    .tabla td:nth-child(5),
-    .tabla th:nth-child(6),
-    .tabla td:nth-child(6) {
-      text-align: right;
-    }
-
-    .tabla tbody tr.filavendida td {
-      color: var(--ash);
-    }
-
-    .tabla tbody tr.filavendida .celda-precio {
-      color: var(--ash);
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: var(--radio-pill);
-      font-size: 0.78rem;
-      font-weight: 500;
-      line-height: 1.3;
-      letter-spacing: -0.005em;
-      white-space: nowrap;
-      vertical-align: middle;
-    }
-
-    .chip::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-      flex: 0 0 auto;
-    }
-
-    .chip-disponible {
-      color: var(--enlace);
-      background: rgba(0, 113, 227, 0.14);
-      border: 1px solid rgba(0, 113, 227, 0.45);
-    }
-
-    .chip-apartado {
-      color: var(--porcelana);
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .chip-vendido {
-      color: var(--ash);
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    /* ---------- QR ---------- */
-    .qr-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .qr-card {
-      padding: 20px;
-      background: var(--graphite);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radio);
-      text-align: center;
-    }
-
-    .qr-frame {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 1 / 1;
-      padding: 14px;
-      overflow: hidden;
-      background: #ffffff;
-      border-radius: 18px;
-    }
-
-    .qr-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      color: var(--carbon);
-      font-size: 0.72rem;
-      line-height: 1.4;
-    }
-
-    .qr-card figcaption {
-      margin-top: 16px;
-      color: var(--porcelana);
-      font-size: 0.92rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-
-    /* ---------- CTA ---------- */
-    .cta {
-      padding: 96px 0;
-    }
-
-    .cta .wrap {
-      display: flex;
-      justify-content: center;
-    }
-
-    /* ---------- Footer ---------- */
-    .site-footer {
-      padding: 36px 0;
-      border-top: 1px solid var(--hairline-suave);
-      background: var(--obsidian);
-    }
-
-    .site-footer p {
-      color: var(--ash);
-      font-size: 0.85rem;
-      text-align: center;
-      letter-spacing: -0.005em;
-    }
-
-    /* ---------- Barra fija ---------- */
     .nav {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(0, 0, 0, 0.78);
-      -webkit-backdrop-filter: saturate(180%) blur(16px);
-      backdrop-filter: saturate(180%) blur(16px);
-      border-bottom: 1px solid var(--hairline-suave);
+      z-index: 30;
+      background: rgba(246, 241, 234, 0.86);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      backdrop-filter: saturate(160%) blur(16px);
+      border-bottom: 1px solid var(--linea-suave);
     }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px; }
+    .marca { font-family: var(--serif); font-size: 1.35rem; text-decoration: none; white-space: nowrap; }
+    .nav-links { display: flex; gap: 28px; padding: 0; list-style: none; font-size: 0.9rem; }
+    .nav-links a { color: var(--tinta-2); text-decoration: none; }
+    .nav-links a:hover { color: var(--tinta); }
+    .nav .btn { min-height: 42px; padding: 0 20px; font-size: 0.88rem; }
 
-    .nav .wrap {
+    /* Portada */
+    .portada {
+      position: relative;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 56px;
+      align-items: flex-end;
+      min-height: min(92vh, 860px);
+      padding: 140px 0 40px;
+      color: var(--lino);
+      background: var(--tinta);
+      overflow: hidden;
     }
-
-    .nav-marca {
-      color: var(--porcelana);
-      font-size: 1.02rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      white-space: nowrap;
+    .portada > img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 58% 50%;
+      animation: acercar 18s ease-out both;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 26px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      font-size: 0.86rem;
+    @keyframes acercar { from { transform: scale(1.08); } to { transform: scale(1); } }
+    .portada::after {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(20, 17, 13, 0.3) 0%, rgba(20, 17, 13, 0) 28%),
+        linear-gradient(0deg, rgba(20, 17, 13, 0.88) 0%, rgba(20, 17, 13, 0.4) 42%, rgba(20, 17, 13, 0) 72%);
     }
-
-    .nav-links a {
-      color: var(--ash);
+    .portada .wrap { position: relative; z-index: 1; }
+    .portada .eyebrow { color: var(--bronce-claro); }
+    .portada h1 {
+      margin-top: 14px;
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 10vw, 7.4rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
     }
+    .portada-sub { max-width: 32ch; margin-top: 20px; color: rgba(251, 248, 243, 0.9); font-size: clamp(1.05rem, 2.2vw, 1.32rem); line-height: 1.45; }
+    .portada-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 
-    .nav-links a:hover {
-      color: var(--porcelana);
-    }
-
-    .nav .btn {
-      min-height: 36px;
-      padding: 0 18px;
-      font-size: 0.86rem;
-    }
-
-    html {
-      scroll-padding-top: 72px;
-    }
-
-    /* ---------- Portada: acciones ---------- */
-    .hero-acciones {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 32px;
-    }
-
-    .btn-secundario {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: var(--porcelana);
-    }
-
-    .btn-secundario:hover,
-    .btn-secundario:focus-visible {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    /* ---------- Datos clave ---------- */
     .datos {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin: 56px 0 0;
+      margin-top: 56px;
       padding: 0;
       list-style: none;
-      border-top: 1px solid var(--hairline-suave);
-      border-bottom: 1px solid var(--hairline-suave);
+      border-top: 1px solid rgba(251, 248, 243, 0.22);
     }
+    .datos li { padding: 22px 18px 0 0; }
+    .datos li + li { padding-left: 18px; border-left: 1px solid rgba(251, 248, 243, 0.16); }
+    .dato-valor { display: block; font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; }
+    .dato-texto { display: block; margin-top: 4px; color: rgba(251, 248, 243, 0.7); font-size: 0.84rem; }
 
-    .datos li {
-      padding: 26px 12px;
-      text-align: center;
+    /* Recorrido 3D */
+    .tour {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      gap: 64px;
     }
-
-    .datos li + li {
-      border-left: 1px solid var(--hairline-suave);
+    .tour-texto { display: grid; gap: 18px; }
+    .beneficios { display: grid; gap: 14px; margin: 10px 0 8px; padding: 0; list-style: none; }
+    .beneficios li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; color: var(--tinta-2); }
+    .beneficios b { display: block; color: var(--tinta); font-weight: 600; }
+    .num {
+      display: grid; place-items: center;
+      width: 34px; height: 34px;
+      border: 1px solid var(--linea);
+      border-radius: 50%;
+      color: var(--bronce);
+      font-family: var(--serif);
     }
-
-    .dato-valor {
+    .tour-texto .btn { justify-self: start; }
+    .tour-foto {
+      position: relative;
       display: block;
-      font-size: clamp(1.4rem, 3vw, 1.9rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: var(--radio);
+      background: var(--arena);
+      text-decoration: none;
+      box-shadow: 0 40px 80px -40px rgba(20, 17, 13, 0.45);
     }
-
-    .dato-texto {
-      display: block;
-      margin-top: 4px;
-      color: var(--ash);
-      font-size: 0.82rem;
+    .tour-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+    .tour-foto:hover img { transform: scale(1.04); }
+    .tour-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20, 17, 13, 0.55), rgba(20, 17, 13, 0) 55%); }
+    .tour-foto .play {
+      position: absolute; left: 50%; top: 50%; z-index: 1;
+      display: grid; place-items: center;
+      width: 88px; height: 88px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: rgba(251, 248, 243, 0.92);
+      color: var(--tinta);
+      box-shadow: 0 0 0 12px rgba(251, 248, 243, 0.22);
     }
-
-    /* ---------- Renders que abren el recorrido ---------- */
-    .render a {
-      display: block;
-      color: inherit;
+    .tour-foto .play .icono-play { border-top-width: 11px; border-bottom-width: 11px; border-left-width: 18px; margin-left: 5px; }
+    .tour-foto .tour-pie {
+      position: absolute; left: 22px; bottom: 18px; z-index: 1;
+      color: var(--lino);
+      font-family: var(--serif);
+      font-size: 1.3rem;
     }
+    .nota { color: var(--gris); font-size: 0.8rem; }
 
-    .render .media img {
-      transition: transform 0.5s ease;
-    }
-
-    .render a:hover .media img {
-      transform: scale(1.03);
-    }
-
-    .render figcaption span {
-      color: var(--enlace);
-    }
-
-    /* ---------- Filtro de disponibilidad ---------- */
-    .filtros {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 26px;
-    }
-
-    .filtros button {
-      min-height: 38px;
-      padding: 0 16px;
-      border: 1px solid var(--hairline);
-      border-radius: var(--radio-pill);
-      background: transparent;
-      color: var(--porcelana);
-      font-family: inherit;
-      font-size: 0.86rem;
+    /* Plano */
+    .plano-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }
+    .plano-caja { padding: 28px; background: var(--lino); border: 1px solid var(--linea-suave); border-radius: var(--radio); }
+    #plano { width: 100%; height: auto; display: block; }
+    #plano .esp { fill: #fbf8f3; stroke: none; cursor: pointer; transition: fill 0.2s ease; }
+    #plano .esp:hover, #plano .esp.activo { fill: rgba(154, 106, 58, 0.16); }
+    #plano .muro { stroke: var(--tinta); stroke-linecap: square; }
+    #plano .vidrio { stroke: #7fa0b3; stroke-width: 0.06; }
+    #plano text { fill: var(--tinta-2); font-family: var(--sans); pointer-events: none; }
+    #plano .nombre { font-size: 0.3px; font-weight: 600; }
+    #plano .m2 { font-size: 0.24px; fill: var(--gris); }
+    .norte { margin-top: 14px; color: var(--gris); font-size: 0.8rem; }
+    .lista-esp { display: grid; padding: 0; list-style: none; border-top: 1px solid var(--linea); }
+    .lista-esp li { border-bottom: 1px solid var(--linea); }
+    .lista-esp button {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      width: 100%; padding: 16px 4px;
+      border: 0; background: transparent;
+      color: var(--tinta); font: 400 1.02rem var(--sans); text-align: left;
       cursor: pointer;
     }
+    .lista-esp button span { color: var(--gris); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    .lista-esp button.activo { color: var(--bronce); }
+    .total { display: flex; justify-content: space-between; margin-top: 18px; font-family: var(--serif); font-size: 1.3rem; }
+    .plano-accion { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 
-    .filtros button[aria-pressed="true"] {
-      border-color: var(--porcelana);
-      background: var(--porcelana);
-      color: var(--obsidian);
+    /* Galería */
+    .galeria { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 18px; height: clamp(460px, 56vw, 660px); }
+    .foto { position: relative; padding: 0; overflow: hidden; border: 0; border-radius: var(--radio); background: var(--arena); cursor: zoom-in; }
+    .foto:first-child { grid-row: 1 / span 2; }
+    .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+    .foto:hover img { transform: scale(1.04); }
+    .foto span {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 44px 22px 18px;
+      background: linear-gradient(0deg, rgba(20, 17, 13, 0.7), rgba(20, 17, 13, 0));
+      color: var(--lino); font-family: var(--serif); font-size: 1.35rem; text-align: left;
     }
 
-    .tabla tbody tr[hidden] {
-      display: none;
+    /* Disponibilidad */
+    .disp { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: start; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .filtros button, .leyenda span {
+      min-height: 38px; padding: 0 16px;
+      border: 1px solid var(--linea); border-radius: var(--pill);
+      background: transparent; color: var(--tinta-2);
+      font: 400 0.86rem var(--sans); cursor: pointer;
     }
-
-    .qr-card small {
-      display: block;
-      margin-top: 2px;
-      color: var(--ash);
-      font-size: 0.8rem;
-      font-weight: 400;
+    .filtros button[aria-pressed="true"] { border-color: var(--tinta); background: var(--tinta); color: var(--lino); }
+    .torre { display: grid; gap: 8px; padding: 22px; background: var(--lino); border: 1px solid var(--linea-suave); border-radius: var(--radio); }
+    .piso { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 10px; }
+    .piso-num { color: var(--gris); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .unidades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-height: 52px; }
+    .unidad {
+      display: grid; align-content: center;
+      min-height: 52px; padding: 6px 10px;
+      border: 1px solid transparent; border-radius: 12px;
+      font: 600 0.86rem/1.2 var(--sans); text-align: left;
+      cursor: pointer; scroll-margin-top: 120px;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
     }
+    .unidad small { font-weight: 400; font-size: 0.72rem; opacity: 0.8; }
+    .unidad[data-estatus="Disponible"] { background: rgba(63, 107, 58, 0.12); color: var(--verde); }
+    .unidad[data-estatus="Apartado"] { background: rgba(154, 106, 58, 0.14); color: #7d5428; }
+    .unidad[data-estatus="Vendido"] { background: rgba(20, 17, 13, 0.06); color: var(--gris); }
+    .unidad:hover { transform: translateY(-1px); }
+    .unidad[aria-pressed="true"] { border-color: var(--tinta); box-shadow: 0 8px 20px -10px rgba(20, 17, 13, 0.5); }
+    .unidad.apagada { opacity: 0.25; }
+    .vacio { align-self: center; color: var(--gris); font-size: 0.8rem; }
+    .leyenda { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; color: var(--gris); font-size: 0.8rem; }
+    .leyenda i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
 
-    .qr-frame img {
-      image-rendering: pixelated;
-    }
+    .ficha { position: sticky; top: 96px; padding: 30px; background: var(--tinta); color: var(--lino); border-radius: var(--radio); }
+    .ficha .eyebrow { color: var(--bronce-claro); }
+    .ficha h3 { margin-top: 8px; font-family: var(--serif); font-size: 2.4rem; font-weight: 400; line-height: 1; }
+    .ficha dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; margin: 26px 0; }
+    .ficha dt { color: rgba(251, 248, 243, 0.6); font-size: 0.78rem; }
+    .ficha dd { font-size: 1.1rem; }
+    .ficha .precio { font-family: var(--serif); font-size: 1.9rem; }
+    .ficha-acciones { display: grid; gap: 10px; }
+    .ficha .btn { width: 100%; }
 
-    /* ---------- Cierre ---------- */
-    .cta .wrap {
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      text-align: center;
-    }
+    /* Simulador */
+    .simulador { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: stretch; }
+    .controles { display: grid; gap: 26px; padding: 30px; background: var(--lino); border: 1px solid var(--linea-suave); border-radius: var(--radio); }
+    .control label { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; }
+    .control output { color: var(--bronce); font-variant-numeric: tabular-nums; }
+    .control select { width: 100%; min-height: 48px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--linea); border-radius: 12px; background: #fff; font: 400 1rem var(--sans); color: var(--tinta); }
+    .control input[type="range"] { width: 100%; margin-top: 12px; accent-color: var(--bronce); }
+    .resultado { display: grid; align-content: space-between; gap: 24px; padding: 30px; background: var(--tinta); color: var(--lino); border-radius: var(--radio); }
+    .resultado dl { display: grid; gap: 18px; }
+    .resultado dt { color: rgba(251, 248, 243, 0.6); font-size: 0.82rem; }
+    .resultado dd { font-family: var(--serif); font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+    .resultado .grande dd { font-size: 2.6rem; color: var(--bronce-claro); }
+    .resultado .nota { color: rgba(251, 248, 243, 0.55); }
 
-    .cta-texto {
-      max-width: 46ch;
-      color: var(--ash);
-    }
+    /* QR */
+    .qr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .qr-card { padding: 22px; background: var(--lino); border: 1px solid var(--linea-suave); border-radius: var(--radio); text-align: center; }
+    .qr-frame { aspect-ratio: 1 / 1; padding: 12px; background: #fff; border-radius: 14px; }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+    .qr-card figcaption { margin-top: 14px; font-weight: 600; }
+    .qr-card small { display: block; color: var(--gris); font-weight: 400; font-size: 0.82rem; }
 
-    .cta .btn {
-      margin-top: 10px;
-    }
+    /* Contacto */
+    .contacto { position: relative; padding: 140px 0; color: var(--lino); background: var(--tinta); overflow: hidden; text-align: center; }
+    .contacto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; }
+    .contacto .wrap { position: relative; display: grid; justify-items: center; gap: 18px; }
+    .contacto .eyebrow { color: var(--bronce-claro); }
+    .contacto p { max-width: 44ch; color: rgba(251, 248, 243, 0.85); }
+    .contacto .btn { margin-top: 10px; }
 
-    /* ---------- Responsive ---------- */
-    @media (max-width: 900px) {
-      .renders-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+    .pie { padding: 34px 0; color: var(--gris); font-size: 0.85rem; text-align: center; }
 
-      .recorrido-card {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
-        padding: 36px;
-      }
+    /* Visor de fotos */
+    #visor { width: min(96vw, 1200px); padding: 0; border: 0; border-radius: 18px; background: var(--tinta); color: var(--lino); overflow: hidden; }
+    #visor::backdrop { background: rgba(20, 17, 13, 0.82); }
+    #visor img { width: 100%; height: auto; }
+    .visor-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; }
+    .visor-pie button { min-height: 40px; padding: 0 18px; border: 1px solid rgba(251, 248, 243, 0.3); border-radius: var(--pill); background: transparent; color: var(--lino); font: inherit; cursor: pointer; }
 
-      .recorrido-card .btn {
-        width: 100%;
-      }
+    /* Aparición al bajar */
+    .aparece { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .aparece.visible { opacity: 1; transform: none; }
 
-      .nav-links {
-        display: none;
-      }
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .tour, .plano-grid, .disp, .simulador { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .ficha { position: static; }
     }
 
     @media (max-width: 760px) {
-      .wrap {
-        padding: 0 20px;
-      }
-
-      .hero {
-        padding-top: 64px;
-      }
-
-      .hero-media {
-        margin-top: 40px;
-        aspect-ratio: 4 / 3;
-      }
-
-      .seccion {
-        padding: 72px 0;
-      }
-
-      .seccion-head {
-        margin-bottom: 32px;
-      }
-
-      .recorrido-card {
-        padding: 28px 24px;
-      }
-
-      .qr-grid {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 340px;
-        margin: 0 auto;
-      }
-
-      .datos {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin-top: 40px;
-      }
-
-      .datos li:nth-child(3) {
-        border-left: 0;
-      }
-
-      .datos li:nth-child(n + 3) {
-        border-top: 1px solid var(--hairline-suave);
-      }
-
-      .hero-acciones .btn {
-        flex: 1 1 100%;
-      }
-
-      .cta {
-        padding: 72px 0;
-      }
-
-      /* Tabla en tarjetas */
-      .tabla thead {
-        display: none;
-      }
-
-      .tabla,
-      .tabla tbody,
-      .tabla tr,
-      .tabla td {
-        display: block;
-        width: 100%;
-      }
-
-      .tabla {
-        border-collapse: separate;
-      }
-
-      .tabla tbody tr {
-        margin-bottom: 14px;
-        padding: 6px 20px;
-        background: var(--graphite);
-        border: 1px solid var(--hairline);
-        border-radius: var(--radio);
-      }
-
-      .tabla tbody tr:hover {
-        background: var(--graphite);
-      }
-
-      .tabla tbody tr:target,
-      .tabla tbody tr:target:hover {
-        background: rgba(0, 113, 227, 0.16);
-        border-color: var(--azul);
-        box-shadow: none;
-      }
-
-      .tabla tbody td {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--hairline-suave);
-        text-align: left;
-        white-space: normal;
-      }
-
-      .tabla tbody tr td:last-child,
-      .tabla tbody tr:last-child td {
-        border-bottom: 0;
-      }
-
-      .tabla td::before {
-        content: attr(data-label);
-        flex: 0 0 auto;
-        color: var(--ash);
-        font-size: 0.8rem;
-        font-weight: 400;
-        letter-spacing: 0.01em;
-      }
-
-      .tabla .celda-unidad {
-        font-size: 1rem;
-      }
-
-      .tabla .celda-precio {
-        font-weight: 600;
-      }
-
-      .tabla tbody tr.filavendida {
-        background: #0a0a0a;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .banner p {
-        font-size: 11px;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.7rem, 13vw, 3.4rem);
-      }
-
-      .btn-grande,
-      .cta .btn {
-        width: 100%;
-        padding: 0 24px;
-      }
-
-      .qr-card {
-        padding: 16px;
-      }
+      .wrap { padding: 0 20px; }
+      .seccion { padding: 80px 0; }
+      .seccion-head { margin-bottom: 34px; }
+      .portada { min-height: 88vh; padding-bottom: 28px; }
+      .portada-acciones .btn { flex: 1 1 100%; }
+      .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
+      .datos li:nth-child(3) { padding-left: 0; border-left: 0; }
+      .datos li:nth-child(n + 3) { padding-top: 16px; }
+      .tour-texto .btn { justify-self: stretch; }
+      .plano-caja, .torre, .controles, .resultado, .ficha { padding: 20px; }
+      .galeria { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; }
+      .foto, .foto:first-child { grid-row: auto; aspect-ratio: 4 / 3; }
+      .piso { grid-template-columns: 44px 1fr; }
+      .unidades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .qr-grid { grid-template-columns: minmax(0, 1fr); max-width: 320px; margin: 0 auto; }
+      .contacto { padding: 100px 0; }
+      .contacto .btn { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-      }
+      html { scroll-behavior: auto; }
+      .portada > img { animation: none; }
+      .aparece { opacity: 1; transform: none; transition: none; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <div class="banner" role="note">
-    <p><strong>MUESTRA / DEMOSTRACIÓN</strong> — proyecto ficticio, no es un cliente real</p>
-  </div>
+  <p class="aviso"><strong>MUESTRA</strong> · proyecto ficticio creado por VDM, no es un cliente real</p>
 
   <header class="nav">
     <div class="wrap">
-      <a class="nav-marca" href="#">Torre Mirador</a>
+      <a class="marca" href="#inicio">Torre Mirador</a>
       <ul class="nav-links">
-        <li><a href="#titulo-recorrido">Recorrido</a></li>
-        <li><a href="#titulo-renders">Espacios</a></li>
+        <li><a href="#titulo-recorrido">Recorrido 3D</a></li>
+        <li><a href="#titulo-plano">Departamento</a></li>
         <li><a href="#titulo-disponibilidad">Disponibilidad</a></li>
+        <li><a href="#titulo-pagos">Plan de pagos</a></li>
       </ul>
       <a class="btn" href="#contacto">Agenda tu visita</a>
     </div>
   </header>
 
-  <main>
+  <main id="inicio">
 
-    <section class="hero">
+    <section class="portada" aria-labelledby="titulo-portada">
+      <img src="assets/render-sala.jpg" alt="Sala de Torre Mirador con vista a la ciudad, render de muestra" fetchpriority="high">
       <div class="wrap">
-        <div class="hero-texto">
-          <h1>Torre Mirador</h1>
-          <p class="hero-sub">Departamentos de 2 recámaras, de 72 a 82 m², con vista a la ciudad · Tijuana, B.C.</p>
-          <div class="hero-acciones">
-            <a class="btn" href="#titulo-disponibilidad">Ver disponibilidad</a>
-            <a class="btn btn-secundario" href="recorrido.html">Abrir el recorrido</a>
-          </div>
-        </div>
-        <div class="media hero-media">
-          <img src="assets/render-sala.jpg" alt="Sala de Torre Mirador, render de muestra" fetchpriority="high">
+        <p class="eyebrow">Tijuana, B.C.</p>
+        <h1 id="titulo-portada">Torre Mirador</h1>
+        <p class="portada-sub">Departamentos de 2 recámaras con la ciudad entera en tu ventana.</p>
+        <div class="portada-acciones">
+          <a class="btn btn-claro" href="recorrido.html"><span class="icono-play" aria-hidden="true"></span>Entrar al recorrido 3D</a>
+          <a class="btn btn-borde" href="#titulo-disponibilidad">Ver disponibilidad</a>
         </div>
         <ul class="datos" aria-label="Datos del proyecto">
           <li><span class="dato-valor">2</span><span class="dato-texto">recámaras</span></li>
           <li><span class="dato-valor">72–82 m²</span><span class="dato-texto">por departamento</span></li>
           <li><span class="dato-valor">$2.45 M</span><span class="dato-texto">precio desde (MXN)</span></li>
-          <li><span class="dato-valor" id="dato-disponibles">5</span><span class="dato-texto">disponibles</span></li>
+          <li><span class="dato-valor" id="dato-disponibles">5</span><span class="dato-texto">disponibles hoy</span></li>
         </ul>
       </div>
     </section>
 
     <section class="seccion" aria-labelledby="titulo-recorrido">
+      <div class="wrap tour">
+        <div class="tour-texto aparece">
+          <p class="eyebrow">Recorrido 3D</p>
+          <h2 id="titulo-recorrido">Camina por dentro antes de venir</h2>
+          <p class="lead">Recorre el departamento desde tu celular, a tu ritmo, como si ya estuvieras ahí.</p>
+          <ul class="beneficios">
+            <li><span class="num">1</span><span><b>Camina</b>Toca el piso para avanzar y arrastra para mirar alrededor.</span></li>
+            <li><span class="num">2</span><span><b>Ve la maqueta</b>Mira el departamento completo desde arriba y entra al espacio que quieras.</span></li>
+            <li><span class="num">3</span><span><b>Ubícate en el plano</b>Un plano pequeño te dice dónde estás y hacia dónde miras.</span></li>
+          </ul>
+          <a class="btn" href="recorrido.html"><span class="icono-play" aria-hidden="true"></span>Entrar al recorrido 3D</a>
+          <p class="nota">Recreación 3D ilustrativa hecha a partir de los renders del proyecto.</p>
+        </div>
+        <a class="tour-foto aparece" href="recorrido.html" aria-label="Entrar al recorrido 3D">
+          <img src="assets/render-cocina.jpg" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"><span class="icono-play"></span></span>
+          <span class="tour-pie">Sala, cocina y recámaras en 3D</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="seccion fondo-arena" aria-labelledby="titulo-plano">
       <div class="wrap">
-        <div class="recorrido-card">
-          <div>
-            <h2 id="titulo-recorrido">Recorrido virtual</h2>
-            <p class="recorrido-texto">Recorre la sala, la cocina y la recámara principal. Desliza para mirar cada espacio y pasa al siguiente.</p>
+        <div class="seccion-head aparece">
+          <p class="eyebrow">El departamento</p>
+          <h2 id="titulo-plano">Cada metro, pensado</h2>
+        </div>
+        <div class="plano-grid">
+          <div class="plano-caja aparece">
+            <svg id="plano" role="img" aria-label="Plano del departamento de 2 recámaras"></svg>
+            <p class="norte">Plano ilustrativo de la tipología de 2 recámaras. La fachada con vista queda arriba.</p>
           </div>
-          <a class="btn" href="recorrido.html">Abrir el recorrido</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion" aria-labelledby="titulo-renders">
-      <div class="wrap">
-        <div class="seccion-head">
-          <h2 id="titulo-renders">Espacios</h2>
-        </div>
-        <div class="renders-grid">
-          <figure class="render">
-            <a href="recorrido.html#sala">
-              <div class="media">
-                <img src="assets/render-sala.jpg" alt="Sala — render de muestra" loading="lazy">
-              </div>
-              <figcaption>Sala · <span>Ver en el recorrido</span></figcaption>
-            </a>
-          </figure>
-          <figure class="render">
-            <a href="recorrido.html#recamara">
-              <div class="media">
-                <img src="assets/render-recamara.jpg" alt="Recámara principal — render de muestra" loading="lazy">
-              </div>
-              <figcaption>Recámara principal · <span>Ver en el recorrido</span></figcaption>
-            </a>
-          </figure>
-          <figure class="render">
-            <a href="recorrido.html#cocina">
-              <div class="media">
-                <img src="assets/render-cocina.jpg" alt="Cocina — render de muestra" loading="lazy">
-              </div>
-              <figcaption>Cocina · <span>Ver en el recorrido</span></figcaption>
-            </a>
-          </figure>
-        </div>
-        <p class="nota-ia">Renders conceptuales de muestra (generados con IA)</p>
-      </div>
-    </section>
-
-    <section class="seccion band" aria-labelledby="titulo-disponibilidad">
-      <div class="wrap">
-        <div class="seccion-head">
-          <h2 id="titulo-disponibilidad">Disponibilidad</h2>
-        </div>
-        <div class="filtros" role="group" aria-label="Filtrar departamentos">
-          <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-          <button type="button" data-filtro="Disponible" aria-pressed="false">Solo disponibles</button>
-        </div>
-        <div class="tabla-wrap">
-          <table class="tabla">
-            <caption class="sr-only">Disponibilidad de unidades de Torre Mirador (muestra)</caption>
-            <thead>
-              <tr>
-                <th scope="col">Unidad</th>
-                <th scope="col">Piso</th>
-                <th scope="col">Tipo</th>
-                <th scope="col">m²</th>
-                <th scope="col">Precio (MXN)</th>
-                <th scope="col">Estatus</th>
-              </tr>
-            </thead>
-            <tbody id="unidades">
-              <tr id="unidad-tm-101">
-                <td class="celda-unidad" data-label="Unidad">TM-101</td>
-                <td data-label="Piso">1</td>
-                <td data-label="Tipo">2 rec</td>
-                <td data-label="m²">72</td>
-                <td class="celda-precio" data-label="Precio (MXN)">$2,450,000</td>
-                <td data-label="Estatus"><span class="chip chip-disponible">Disponible</span></td>
-              </tr>
-              <tr id="unidad-tm-102">
-                <td class="celda-unidad" data-label="Unidad">TM-102</td>
-                <td data-label="Piso">1</td>
-                <td data-label="Tipo">2 rec</td>
-                <td data-label="m²">78</td>
-                <td class="celda-precio" data-label="Precio (MXN)">$2,590,000</td>
-                <td data-label="Estatus"><span class="chip chip-disponible">Disponible</span></td>
-              </tr>
-              <tr id="unidad-tm-205">
-                <td class="celda-unidad" data-label="Unidad">TM-205</td>
-                <td data-label="Piso">2</td>
-                <td data-label="Tipo">2 rec</td>
-                <td data-label="m²">78</td>
-                <td class="celda-precio" data-label="Precio (MXN)">$2,640,000</td>
-                <td data-label="Estatus"><span class="chip chip-apartado">Apartado</span></td>
-              </tr>
-              <tr id="unidad-tm-308">
-                <td class="celda-unidad" data-label="Unidad">TM-308</td>
-                <td data-label="Piso">3</td>
-                <td data-label="Tipo">2 rec</td>
-                <td data-label="m²">82</td>
-                <td class="celda-precio" data-label="Precio (MXN)">$2,790,000</td>
-                <td data-label="Estatus"><span class="chip chip-disponible">Disponible</span></td>
-              </tr>
-              <tr id="unidad-tm-402" class="filavendida">
-                <td class="celda-unidad" data-label="Unidad">TM-402</td>
-                <td data-label="Piso">4</td>
-                <td data-label="Tipo">2 rec</td>
-                <td data-label="m²">78</td>
-                <td class="celda-precio" data-label="Precio (MXN)">$2,690,000</td>
-                <td data-label="Estatus"><span class="chip chip-vendido">Vendido</span></td>
-              </tr>
-              <tr id="unidad-tm-506">
-                <td class="celda-unidad" data-label="Unidad">TM-506</td>
-                <td data-label="Piso">5</td>
-                <td data-label="Tipo">2 rec</td>
-                <td data-label="m²">82</td>
-                <td class="celda-precio" data-label="Precio (MXN)">$2,890,000</td>
-                <td data-label="Estatus"><span class="chip chip-disponible">Disponible</span></td>
-              </tr>
-              <tr id="unidad-tm-611">
-                <td class="celda-unidad" data-label="Unidad">TM-611</td>
-                <td data-label="Piso">6</td>
-                <td data-label="Tipo">2 rec</td>
-                <td data-label="m²">78</td>
-                <td class="celda-precio" data-label="Precio (MXN)">$2,990,000</td>
-                <td data-label="Estatus"><span class="chip chip-disponible">Disponible</span></td>
-              </tr>
-              <tr id="unidad-tm-804">
-                <td class="celda-unidad" data-label="Unidad">TM-804</td>
-                <td data-label="Piso">8</td>
-                <td data-label="Tipo">2 rec</td>
-                <td data-label="m²">82</td>
-                <td class="celda-precio" data-label="Precio (MXN)">$3,150,000</td>
-                <td data-label="Estatus"><span class="chip chip-apartado">Apartado</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion" aria-labelledby="titulo-qr">
-      <div class="wrap">
-        <div class="seccion-head">
-          <h2 id="titulo-qr">Escanea el QR</h2>
-        </div>
-        <div class="qr-grid">
-          <figure class="qr-card">
-            <div class="qr-frame">
-              <img src="assets/qr-general.png" alt="Código QR de la página del proyecto" loading="lazy">
+          <div class="aparece">
+            <ul class="lista-esp" id="lista-espacios"></ul>
+            <p class="total"><span>Superficie aproximada</span><span id="total-m2"></span></p>
+            <div class="plano-accion">
+              <a class="btn" id="ver-espacio-3d" href="recorrido.html"><span class="icono-play" aria-hidden="true"></span>Ver en 3D</a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-espacios">
+      <div class="wrap">
+        <div class="seccion-head aparece">
+          <p class="eyebrow">Espacios</p>
+          <h2 id="titulo-espacios">Luz natural en cada espacio</h2>
+        </div>
+        <div class="galeria aparece">
+          <button class="foto" type="button" data-foto="assets/render-sala.jpg" data-titulo="Sala"><img src="assets/render-sala.jpg" alt="Sala, render de muestra" loading="lazy"><span>Sala</span></button>
+          <button class="foto" type="button" data-foto="assets/render-cocina.jpg" data-titulo="Cocina"><img src="assets/render-cocina.jpg" alt="Cocina, render de muestra" loading="lazy"><span>Cocina</span></button>
+          <button class="foto" type="button" data-foto="assets/render-recamara.jpg" data-titulo="Recámara principal"><img src="assets/render-recamara.jpg" alt="Recámara principal, render de muestra" loading="lazy"><span>Recámara principal</span></button>
+        </div>
+        <p class="nota" style="margin-top:16px">Renders conceptuales de muestra (generados con IA).</p>
+      </div>
+    </section>
+
+    <section class="seccion fondo-arena" aria-labelledby="titulo-disponibilidad">
+      <div class="wrap">
+        <div class="seccion-head aparece">
+          <p class="eyebrow">Disponibilidad</p>
+          <h2 id="titulo-disponibilidad">Elige tu departamento</h2>
+          <p class="lead">Toca un departamento para ver su precio, su piso y su plan de pagos.</p>
+        </div>
+        <div class="disp">
+          <div class="aparece">
+            <div class="filtros" role="group" aria-label="Filtrar departamentos">
+              <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+              <button type="button" data-filtro="Disponible" aria-pressed="false">Solo disponibles</button>
+            </div>
+            <div class="torre" id="torre" aria-label="Departamentos por piso"></div>
+            <p class="leyenda">
+              <span><i style="background:rgba(63,107,58,.35)"></i>Disponible</span>
+              <span><i style="background:rgba(154,106,58,.4)"></i>Apartado</span>
+              <span><i style="background:rgba(20,17,13,.15)"></i>Vendido</span>
+            </p>
+          </div>
+          <aside class="ficha aparece" id="ficha" aria-live="polite">
+            <p class="eyebrow" id="ficha-estatus">Disponible</p>
+            <h3 id="ficha-unidad">TM-102</h3>
+            <dl>
+              <div><dt>Piso</dt><dd id="ficha-piso">1</dd></div>
+              <div><dt>Superficie</dt><dd id="ficha-m2">78 m²</dd></div>
+              <div><dt>Tipo</dt><dd>2 recámaras</dd></div>
+              <div><dt>Precio (MXN)</dt><dd class="precio" id="ficha-precio">$2,590,000</dd></div>
+            </dl>
+            <div class="ficha-acciones">
+              <a class="btn btn-claro" id="ficha-pagos" href="#titulo-pagos">Simular plan de pagos</a>
+              <a class="btn btn-borde" href="recorrido.html"><span class="icono-play" aria-hidden="true"></span>Ver el recorrido 3D</a>
+              <a class="btn btn-borde" id="ficha-interes" href="#contacto">Me interesa este</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-pagos">
+      <div class="wrap">
+        <div class="seccion-head aparece">
+          <p class="eyebrow">Plan de pagos</p>
+          <h2 id="titulo-pagos">Calcula cómo pagarlo</h2>
+          <p class="lead">Mueve el enganche y los meses para ver cuánto pagarías cada mes.</p>
+        </div>
+        <div class="simulador">
+          <div class="controles aparece">
+            <div class="control">
+              <label for="sim-unidad">Departamento</label>
+              <select id="sim-unidad"></select>
+            </div>
+            <div class="control">
+              <label for="sim-enganche">Enganche <output id="out-enganche">20%</output></label>
+              <input type="range" id="sim-enganche" min="10" max="40" step="5" value="20">
+            </div>
+            <div class="control">
+              <label for="sim-obra">Pagos mensuales durante la obra <output id="out-obra">30%</output></label>
+              <input type="range" id="sim-obra" min="0" max="50" step="5" value="30">
+            </div>
+            <div class="control">
+              <label for="sim-meses">Meses <output id="out-meses">24</output></label>
+              <input type="range" id="sim-meses" min="6" max="36" step="6" value="24">
+            </div>
+          </div>
+          <div class="resultado aparece">
+            <dl>
+              <div class="grande"><dt>Pago mensual</dt><dd id="res-mensual">$0</dd></div>
+              <div><dt>Enganche</dt><dd id="res-enganche">$0</dd></div>
+              <div><dt>Al recibir tu departamento</dt><dd id="res-entrega">$0</dd></div>
+            </dl>
+            <p class="nota">Ejemplo ilustrativo, sin intereses. Las condiciones reales las define el desarrollador.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion fondo-arena" aria-labelledby="titulo-qr">
+      <div class="wrap">
+        <div class="seccion-head aparece">
+          <p class="eyebrow">En el showroom</p>
+          <h2 id="titulo-qr">Escanea y llévatelo en tu celular</h2>
+        </div>
+        <div class="qr-grid aparece">
+          <figure class="qr-card">
+            <div class="qr-frame"><img src="assets/qr-general.png" alt="Código QR de la página del proyecto" loading="lazy"></div>
             <figcaption>Página del proyecto<small>Todo Torre Mirador</small></figcaption>
           </figure>
           <figure class="qr-card">
-            <div class="qr-frame">
-              <img src="assets/qr-102.png" alt="Código QR de la unidad TM-102" loading="lazy">
-            </div>
-            <figcaption>Unidad TM-102<small>Piso 1 · 78 m² · Disponible</small></figcaption>
+            <div class="qr-frame"><img src="assets/qr-102.png" alt="Código QR de la unidad TM-102" loading="lazy"></div>
+            <figcaption>Unidad TM-102<small>Piso 1 · 78 m²</small></figcaption>
           </figure>
           <figure class="qr-card">
-            <div class="qr-frame">
-              <img src="assets/qr-308.png" alt="Código QR de la unidad TM-308" loading="lazy">
-            </div>
-            <figcaption>Unidad TM-308<small>Piso 3 · 82 m² · Disponible</small></figcaption>
+            <div class="qr-frame"><img src="assets/qr-308.png" alt="Código QR de la unidad TM-308" loading="lazy"></div>
+            <figcaption>Unidad TM-308<small>Piso 3 · 82 m²</small></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="seccion band cta" id="contacto" aria-labelledby="titulo-contacto">
+    <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
+      <img src="assets/render-recamara.jpg" alt="" loading="lazy">
       <div class="wrap">
+        <p class="eyebrow">Visítanos</p>
         <h2 id="titulo-contacto">Agenda tu visita</h2>
-        <p class="cta-texto">Cuéntanos qué departamento te interesa y te contactamos para mostrártelo.</p>
-        <a class="btn btn-grande" href="mailto:contacto@vitrinadigital.lat?subject=Información%20Torre%20Mirador%20(muestra)">Solicitar información</a>
+        <p id="contacto-texto">Cuéntanos qué departamento te interesa y te contactamos para mostrártelo.</p>
+        <a class="btn btn-claro" id="contacto-boton" href="mailto:contacto@vitrinadigital.lat?subject=Informaci%C3%B3n%20Torre%20Mirador%20(muestra)">Solicitar información</a>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Muestra creada por VDM — Vitrina Digital México</p>
-    </div>
-  </footer>
+  <footer class="pie"><div class="wrap"><p>Muestra creada por VDM — Vitrina Digital México</p></div></footer>
+
+  <dialog id="visor">
+    <img id="visor-img" alt="">
+    <div class="visor-pie"><span id="visor-titulo"></span><button type="button" id="visor-cerrar">Cerrar</button></div>
+  </dialog>
 
   <script>
     (function () {
-      var filas = Array.prototype.slice.call(document.querySelectorAll("#unidades tr"));
-      var botones = Array.prototype.slice.call(document.querySelectorAll(".filtros button"));
-      function estatus(fila) {
-        var celda = fila.querySelector('[data-label="Estatus"]');
-        return celda ? celda.textContent.trim() : "";
+      var UNIDADES = [
+        { id: "TM-101", piso: 1, m2: 72, precio: 2450000, estatus: "Disponible" },
+        { id: "TM-102", piso: 1, m2: 78, precio: 2590000, estatus: "Disponible" },
+        { id: "TM-205", piso: 2, m2: 78, precio: 2640000, estatus: "Apartado" },
+        { id: "TM-308", piso: 3, m2: 82, precio: 2790000, estatus: "Disponible" },
+        { id: "TM-402", piso: 4, m2: 78, precio: 2690000, estatus: "Vendido" },
+        { id: "TM-506", piso: 5, m2: 82, precio: 2890000, estatus: "Disponible" },
+        { id: "TM-611", piso: 6, m2: 78, precio: 2990000, estatus: "Disponible" },
+        { id: "TM-804", piso: 8, m2: 82, precio: 3150000, estatus: "Apartado" }
+      ];
+      var CORREO = "contacto@vitrinadigital.lat";
+      var dinero = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+      var $ = function (id) { return document.getElementById(id); };
+
+      $("dato-disponibles").textContent = UNIDADES.filter(function (u) { return u.estatus === "Disponible"; }).length;
+
+      // Torre por pisos
+      var torre = $("torre");
+      var botones = {};
+      for (var p = 8; p >= 1; p--) {
+        var fila = document.createElement("div");
+        fila.className = "piso";
+        fila.innerHTML = '<span class="piso-num">Piso ' + p + '</span>';
+        var cont = document.createElement("div");
+        cont.className = "unidades";
+        var delPiso = UNIDADES.filter(function (u) { return u.piso === p; });
+        if (!delPiso.length) cont.innerHTML = '<span class="vacio">Sin unidades en esta muestra</span>';
+        delPiso.forEach(function (u) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "unidad";
+          b.id = "unidad-" + u.id.toLowerCase();
+          b.dataset.estatus = u.estatus;
+          b.setAttribute("aria-pressed", "false");
+          b.innerHTML = u.id + "<small>" + u.m2 + " m² · " + u.estatus + "</small>";
+          b.addEventListener("click", function () { elegir(u.id, false); });
+          cont.appendChild(b);
+          botones[u.id] = b;
+        });
+        fila.appendChild(cont);
+        torre.appendChild(fila);
       }
-      var dato = document.getElementById("dato-disponibles");
-      if (dato) {
-        dato.textContent = String(filas.filter(function (f) { return estatus(f) === "Disponible"; }).length);
+
+      var elegida = null;
+      function elegir(id, desplazar) {
+        var u = UNIDADES.filter(function (x) { return x.id === id; })[0];
+        if (!u) return;
+        elegida = u;
+        Object.keys(botones).forEach(function (k) { botones[k].setAttribute("aria-pressed", k === id ? "true" : "false"); });
+        $("ficha-estatus").textContent = u.estatus;
+        $("ficha-unidad").textContent = u.id;
+        $("ficha-piso").textContent = u.piso;
+        $("ficha-m2").textContent = u.m2 + " m²";
+        $("ficha-precio").textContent = dinero(u.precio);
+        var asunto = encodeURIComponent("Me interesa el " + u.id + " de Torre Mirador (muestra)");
+        $("contacto-boton").href = "mailto:" + CORREO + "?subject=" + asunto;
+        $("contacto-texto").textContent = "Te interesa el " + u.id + ". Escríbenos y te contactamos para mostrártelo.";
+        if (u.estatus !== "Vendido") $("sim-unidad").value = u.id;
+        calcular();
+        if (desplazar) botones[id].scrollIntoView({ block: "center" });
       }
-      botones.forEach(function (boton) {
-        boton.addEventListener("click", function () {
-          var filtro = boton.getAttribute("data-filtro");
-          botones.forEach(function (b) { b.setAttribute("aria-pressed", b === boton ? "true" : "false"); });
-          filas.forEach(function (f) {
-            f.hidden = filtro !== "todos" && estatus(f) !== filtro;
-          });
+
+      // Filtro
+      var filtros = document.querySelectorAll(".filtros button");
+      Array.prototype.forEach.call(filtros, function (f) {
+        f.addEventListener("click", function () {
+          Array.prototype.forEach.call(filtros, function (g) { g.setAttribute("aria-pressed", g === f ? "true" : "false"); });
+          var solo = f.dataset.filtro;
+          UNIDADES.forEach(function (u) { botones[u.id].classList.toggle("apagada", solo !== "todos" && u.estatus !== solo); });
         });
       });
+
+      // Simulador
+      var sel = $("sim-unidad");
+      UNIDADES.filter(function (u) { return u.estatus !== "Vendido"; }).forEach(function (u) {
+        var o = document.createElement("option");
+        o.value = u.id;
+        o.textContent = u.id + " · " + u.m2 + " m² · " + dinero(u.precio);
+        sel.appendChild(o);
+      });
+      function calcular() {
+        var u = UNIDADES.filter(function (x) { return x.id === sel.value; })[0];
+        var eng = +$("sim-enganche").value;
+        var obra = +$("sim-obra").value;
+        var meses = +$("sim-meses").value;
+        $("out-enganche").textContent = eng + "%";
+        $("out-obra").textContent = obra + "%";
+        $("out-meses").textContent = meses;
+        $("res-enganche").textContent = dinero(u.precio * eng / 100);
+        $("res-mensual").textContent = dinero(u.precio * obra / 100 / meses);
+        $("res-entrega").textContent = dinero(u.precio * Math.max(0, 100 - eng - obra) / 100);
+      }
+      ["sim-unidad", "sim-enganche", "sim-obra", "sim-meses"].forEach(function (id) { $(id).addEventListener("input", calcular); });
+
+      // Desde un QR o un enlace a una unidad
+      var desdeHash = (location.hash.match(/^#unidad-(tm-\d+)$/) || [])[1];
+      if (desdeHash) {
+        elegir(desdeHash.toUpperCase(), false);
+        setTimeout(function () { elegir(desdeHash.toUpperCase(), true); }, 350);
+      } else {
+        elegir("TM-102", false);
+      }
+
+      // Visor de fotos
+      var visor = $("visor");
+      Array.prototype.forEach.call(document.querySelectorAll(".foto"), function (b) {
+        b.addEventListener("click", function () {
+          $("visor-img").src = b.dataset.foto;
+          $("visor-img").alt = b.dataset.titulo + ", render de muestra";
+          $("visor-titulo").textContent = b.dataset.titulo;
+          if (visor.showModal) visor.showModal(); else window.open(b.dataset.foto);
+        });
+      });
+      $("visor-cerrar").addEventListener("click", function () { visor.close(); });
+      visor.addEventListener("click", function (e) { if (e.target === visor) visor.close(); });
+
+      // Aparición suave al bajar
+      var aparecen = document.querySelectorAll(".aparece");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+        }, { rootMargin: "0px 0px -8% 0px" });
+        Array.prototype.forEach.call(aparecen, function (el) { io.observe(el); });
+      } else {
+        Array.prototype.forEach.call(aparecen, function (el) { el.classList.add("visible"); });
+      }
     })();
+  </script>
+
+  <script type="module">
+    import { ANCHO, FONDO, ESPACIOS, MUROS, areaDe } from "./js/depa.js";
+    const svg = document.getElementById("plano");
+    const ns = "http://www.w3.org/2000/svg";
+    svg.setAttribute("viewBox", `-0.4 -0.4 ${ANCHO + 0.8} ${FONDO + 0.8}`);
+    const mk = (tag, attrs, padre = svg) => {
+      const el = document.createElementNS(ns, tag);
+      for (const k in attrs) el.setAttribute(k, attrs[k]);
+      padre.appendChild(el);
+      return el;
+    };
+    const lista = document.getElementById("lista-espacios");
+    const ver3d = document.getElementById("ver-espacio-3d");
+    const rects = {};
+    const items = {};
+    const conVista = ESPACIOS.filter((e) => e.id !== "pasillo");
+    function activar(id) {
+      for (const k in rects) rects[k].classList.toggle("activo", k === id);
+      for (const k in items) items[k].classList.toggle("activo", k === id);
+      const e = ESPACIOS.find((x) => x.id === id);
+      ver3d.href = "recorrido.html#" + id;
+      ver3d.lastChild.textContent = "Ver " + e.nombre.toLowerCase() + " en 3D";
+    }
+    for (const e of ESPACIOS) {
+      const r = mk("rect", { x: e.x0, y: e.z0, width: e.x1 - e.x0, height: e.z1 - e.z0, class: "esp" });
+      r.addEventListener("click", () => activar(e.id));
+      rects[e.id] = r;
+    }
+    for (const m of MUROS) {
+      const [ax, az] = m.a;
+      const [bx, bz] = m.b;
+      const enX = Math.abs(bz - az) < 1e-6;
+      const largo = Math.hypot(bx - ax, bz - az);
+      const punto = (d) => (enX ? [ax + d, az] : [ax, az + d]);
+      let cursor = 0;
+      const tramos = [...m.aberturas].sort((p, q) => p.de - q.de);
+      for (const ab of tramos) {
+        const [x1, y1] = punto(cursor);
+        const [x2, y2] = punto(ab.de);
+        if (ab.de > cursor) mk("line", { x1, y1, x2, y2, class: "muro", "stroke-width": m.grosor });
+        if (ab.tipo === "ventana") {
+          const [v1, w1] = punto(ab.de);
+          const [v2, w2] = punto(ab.a);
+          mk("line", { x1: v1, y1: w1, x2: v2, y2: w2, class: "vidrio" });
+        }
+        if (ab.tipo === "puerta") {
+          const [v1, w1] = punto(ab.de);
+          const [v2, w2] = punto(ab.a);
+          mk("line", { x1: v1, y1: w1, x2: v2, y2: w2, class: "muro", "stroke-width": 0.04 });
+        }
+        cursor = ab.a;
+      }
+      if (cursor < largo) {
+        const [x1, y1] = punto(cursor);
+        const [x2, y2] = punto(largo);
+        mk("line", { x1, y1, x2, y2, class: "muro", "stroke-width": m.grosor });
+      }
+    }
+    let total = 0;
+    for (const e of ESPACIOS) {
+      const a = areaDe(e);
+      total += a;
+      const cx = (e.x0 + e.x1) / 2;
+      const cy = (e.z0 + e.z1) / 2;
+      if (e.id !== "pasillo") {
+        mk("text", { x: cx, y: cy - 0.05, "text-anchor": "middle", class: "nombre" }).textContent = e.nombre;
+        mk("text", { x: cx, y: cy + 0.32, "text-anchor": "middle", class: "m2" }).textContent = a.toFixed(1) + " m²";
+      }
+    }
+    for (const e of conVista) {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = `${e.nombre}<span>${areaDe(e).toFixed(1)} m²</span>`;
+      b.addEventListener("click", () => activar(e.id));
+      li.appendChild(b);
+      lista.appendChild(li);
+      items[e.id] = b;
+    }
+    document.getElementById("total-m2").textContent = Math.round(total) + " m²";
+    activar("sala");
   </script>
 </body>
 </html>
