@@ -190,7 +190,7 @@
       border-bottom: 1px solid var(--hairline-suave);
     }
 
-    /* ---------- Recorrido 3D ---------- */
+    /* ---------- Recorrido ---------- */
     .recorrido-card {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -318,6 +318,16 @@
 
     .tabla tbody tr:hover {
       background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tabla tbody tr {
+      scroll-margin-top: 96px;
+    }
+
+    .tabla tbody tr:target,
+    .tabla tbody tr:target:hover {
+      background: rgba(0, 113, 227, 0.16);
+      box-shadow: inset 3px 0 0 var(--azul);
     }
 
     .tabla .celda-unidad {
@@ -544,6 +554,13 @@
         background: var(--graphite);
       }
 
+      .tabla tbody tr:target,
+      .tabla tbody tr:target:hover {
+        background: rgba(0, 113, 227, 0.16);
+        border-color: var(--azul);
+        box-shadow: none;
+      }
+
       .tabla tbody td {
         display: flex;
         align-items: center;
@@ -639,10 +656,10 @@
       <div class="wrap">
         <div class="recorrido-card">
           <div>
-            <h2 id="titulo-recorrido">Recorrido 3D</h2>
-            <p class="recorrido-texto">Un recorrido interactivo por la sala, la cocina y las recámaras. Arrástralo para mirar alrededor y activa el modo Caminar para moverte por el departamento.</p>
+            <h2 id="titulo-recorrido">Recorrido virtual</h2>
+            <p class="recorrido-texto">Recorre la sala, la cocina y la recámara principal. Desliza para mirar cada espacio y pasa al siguiente.</p>
           </div>
-          <a class="btn" href="recorrido.html">Abrir el recorrido 3D</a>
+          <a class="btn" href="recorrido.html">Abrir el recorrido</a>
         </div>
       </div>
     </section>
@@ -695,7 +712,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr id="unidad-tm-101">
                 <td class="celda-unidad" data-label="Unidad">TM-101</td>
                 <td data-label="Piso">1</td>
                 <td data-label="Tipo">2 rec</td>
@@ -703,7 +720,7 @@
                 <td class="celda-precio" data-label="Precio (MXN)">$2,450,000</td>
                 <td data-label="Estatus"><span class="chip chip-disponible">Disponible</span></td>
               </tr>
-              <tr>
+              <tr id="unidad-tm-102">
                 <td class="celda-unidad" data-label="Unidad">TM-102</td>
                 <td data-label="Piso">1</td>
                 <td data-label="Tipo">2 rec</td>
@@ -711,7 +728,7 @@
                 <td class="celda-precio" data-label="Precio (MXN)">$2,590,000</td>
                 <td data-label="Estatus"><span class="chip chip-disponible">Disponible</span></td>
               </tr>
-              <tr>
+              <tr id="unidad-tm-205">
                 <td class="celda-unidad" data-label="Unidad">TM-205</td>
                 <td data-label="Piso">2</td>
                 <td data-label="Tipo">2 rec</td>
@@ -719,7 +736,7 @@
                 <td class="celda-precio" data-label="Precio (MXN)">$2,640,000</td>
                 <td data-label="Estatus"><span class="chip chip-apartado">Apartado</span></td>
               </tr>
-              <tr>
+              <tr id="unidad-tm-308">
                 <td class="celda-unidad" data-label="Unidad">TM-308</td>
                 <td data-label="Piso">3</td>
                 <td data-label="Tipo">2 rec</td>
@@ -727,7 +744,7 @@
                 <td class="celda-precio" data-label="Precio (MXN)">$2,790,000</td>
                 <td data-label="Estatus"><span class="chip chip-disponible">Disponible</span></td>
               </tr>
-              <tr class="filavendida">
+              <tr id="unidad-tm-402" class="filavendida">
                 <td class="celda-unidad" data-label="Unidad">TM-402</td>
                 <td data-label="Piso">4</td>
                 <td data-label="Tipo">2 rec</td>
@@ -735,7 +752,7 @@
                 <td class="celda-precio" data-label="Precio (MXN)">$2,690,000</td>
                 <td data-label="Estatus"><span class="chip chip-vendido">Vendido</span></td>
               </tr>
-              <tr>
+              <tr id="unidad-tm-506">
                 <td class="celda-unidad" data-label="Unidad">TM-506</td>
                 <td data-label="Piso">5</td>
                 <td data-label="Tipo">2 rec</td>
@@ -743,7 +760,7 @@
                 <td class="celda-precio" data-label="Precio (MXN)">$2,890,000</td>
                 <td data-label="Estatus"><span class="chip chip-disponible">Disponible</span></td>
               </tr>
-              <tr>
+              <tr id="unidad-tm-611">
                 <td class="celda-unidad" data-label="Unidad">TM-611</td>
                 <td data-label="Piso">6</td>
                 <td data-label="Tipo">2 rec</td>
@@ -751,7 +768,7 @@
                 <td class="celda-precio" data-label="Precio (MXN)">$2,990,000</td>
                 <td data-label="Estatus"><span class="chip chip-disponible">Disponible</span></td>
               </tr>
-              <tr>
+              <tr id="unidad-tm-804">
                 <td class="celda-unidad" data-label="Unidad">TM-804</td>
                 <td data-label="Piso">8</td>
                 <td data-label="Tipo">2 rec</td>
@@ -785,9 +802,9 @@
           </figure>
           <figure class="qr-card">
             <div class="qr-frame">
-              <img src="assets/qr-305.png" alt="Código QR de la unidad TM-305" loading="lazy">
+              <img src="assets/qr-308.png" alt="Código QR de la unidad TM-308" loading="lazy">
             </div>
-            <figcaption>Unidad TM-305</figcaption>
+            <figcaption>Unidad TM-308</figcaption>
           </figure>
         </div>
       </div>

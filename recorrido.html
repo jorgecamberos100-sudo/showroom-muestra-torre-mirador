@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Recorrido — Torre Mirador — Muestra | VDM</title>
+  <style>
+    :root {
+      --obsidian: #000000;
+      --carbon: #1d1d1f;
+      --graphite: #0e0e0e;
+      --porcelana: #f5f5f7;
+      --ash: #86868b;
+      --azul: #0071e3;
+      --enlace: #2997ff;
+      --hairline: rgba(255, 255, 255, 0.12);
+      --hairline-suave: rgba(255, 255, 255, 0.07);
+      --radio-pill: 999px;
+      --fuente: "SF Pro Display", "SF Pro Text", "Inter", -apple-system,
+        BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+      color-scheme: dark;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--obsidian);
+      color: var(--porcelana);
+      font-family: var(--fuente);
+      font-size: 16px;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: var(--enlace);
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--enlace);
+      outline-offset: 3px;
+    }
+
+    /* ---------- Barra superior ---------- */
+    .barra {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: calc(10px + env(safe-area-inset-top)) 20px 10px;
+      background: var(--carbon);
+      border-bottom: 1px solid var(--hairline-suave);
+    }
+
+    .volver {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .muestra {
+      color: var(--ash);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-align: right;
+    }
+
+    .muestra strong {
+      color: var(--porcelana);
+      font-weight: 600;
+    }
+
+    /* ---------- Vista del espacio ---------- */
+    .escenario {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .vista {
+      height: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      cursor: grab;
+      touch-action: pan-x;
+    }
+
+    .vista::-webkit-scrollbar {
+      display: none;
+    }
+
+    .vista.arrastrando {
+      cursor: grabbing;
+    }
+
+    .vista img {
+      display: block;
+      height: 100%;
+      width: auto;
+      min-width: calc(100vw + 160px);
+      max-width: none;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .vista img.cargando {
+      opacity: 0;
+    }
+
+    .etiqueta {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 8px 16px;
+      border-radius: var(--radio-pill);
+      background: rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      font-size: 0.95rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .pista {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      padding: 10px 18px;
+      border-radius: var(--radio-pill);
+      background: rgba(0, 0, 0, 0.6);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      font-size: 0.88rem;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .pista.oculta {
+      opacity: 0;
+    }
+
+    /* ---------- Controles ---------- */
+    .controles {
+      flex: 0 0 auto;
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+      background: var(--carbon);
+      border-top: 1px solid var(--hairline-suave);
+    }
+
+    .fila {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .flecha {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--hairline);
+      border-radius: 50%;
+      background: var(--graphite);
+      color: var(--porcelana);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .espacios {
+      display: flex;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .espacios::-webkit-scrollbar {
+      display: none;
+    }
+
+    .espacios button {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radio-pill);
+      background: transparent;
+      color: var(--porcelana);
+      font-family: inherit;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .espacios button[aria-current="true"] {
+      border-color: var(--azul);
+      background: var(--azul);
+      color: #ffffff;
+    }
+
+    .nota {
+      margin: 10px 0 0;
+      color: var(--ash);
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vista img,
+      .pista {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="barra">
+    <a class="volver" href="./">‹ Torre Mirador</a>
+    <p class="muestra"><strong>MUESTRA</strong> · proyecto ficticio</p>
+  </header>
+
+  <main class="escenario" aria-labelledby="nombre-espacio">
+    <div class="vista" id="vista" tabindex="0" aria-label="Vista del espacio. Desliza para mirar alrededor.">
+      <img id="foto" src="assets/render-sala.jpg" alt="Sala de Torre Mirador, render de muestra" draggable="false">
+    </div>
+    <p class="etiqueta" id="nombre-espacio" aria-live="polite">Sala · 1 de 3</p>
+    <p class="pista" id="pista">Desliza para mirar alrededor</p>
+  </main>
+
+  <nav class="controles" aria-label="Espacios del departamento">
+    <div class="fila">
+      <button class="flecha" id="anterior" type="button" aria-label="Espacio anterior">‹</button>
+      <ul class="espacios" id="espacios"></ul>
+      <button class="flecha" id="siguiente" type="button" aria-label="Espacio siguiente">›</button>
+    </div>
+    <p class="nota">Renders conceptuales de muestra (generados con IA)</p>
+  </nav>
+
+  <script>
+    (function () {
+      var espacios = [
+        { id: "sala", nombre: "Sala", foto: "assets/render-sala.jpg", alt: "Sala de Torre Mirador, render de muestra" },
+        { id: "cocina", nombre: "Cocina", foto: "assets/render-cocina.jpg", alt: "Cocina de Torre Mirador, render de muestra" },
+        { id: "recamara", nombre: "Recámara principal", foto: "assets/render-recamara.jpg", alt: "Recámara principal de Torre Mirador, render de muestra" }
+      ];
+
+      var vista = document.getElementById("vista");
+      var foto = document.getElementById("foto");
+      var nombre = document.getElementById("nombre-espacio");
+      var pista = document.getElementById("pista");
+      var lista = document.getElementById("espacios");
+      var botones = [];
+      var actual = -1;
+
+      espacios.forEach(function (espacio, i) {
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = espacio.nombre;
+        b.addEventListener("click", function () { mostrar(i); });
+        li.appendChild(b);
+        lista.appendChild(li);
+        botones.push(b);
+      });
+
+      function centrar() {
+        vista.scrollLeft = Math.max(0, (vista.scrollWidth - vista.clientWidth) / 2);
+      }
+
+      function mostrar(i) {
+        i = (i + espacios.length) % espacios.length;
+        if (i === actual) return;
+        actual = i;
+        var espacio = espacios[i];
+        nombre.textContent = espacio.nombre + " · " + (i + 1) + " de " + espacios.length;
+        botones.forEach(function (b, j) { b.setAttribute("aria-current", j === i ? "true" : "false"); });
+        botones[i].scrollIntoView({ block: "nearest", inline: "nearest" });
+        if (history.replaceState) history.replaceState(null, "", "#" + espacio.id);
+        if (foto.getAttribute("src") === espacio.foto && foto.complete) {
+          centrar();
+          return;
+        }
+        foto.classList.add("cargando");
+        foto.alt = espacio.alt;
+        foto.src = espacio.foto;
+      }
+
+      foto.addEventListener("load", function () {
+        centrar();
+        foto.classList.remove("cargando");
+      });
+
+      document.getElementById("anterior").addEventListener("click", function () { mostrar(actual - 1); });
+      document.getElementById("siguiente").addEventListener("click", function () { mostrar(actual + 1); });
+
+      // Con el mouse también se puede arrastrar para mirar alrededor.
+      var arrastre = null;
+      vista.addEventListener("pointerdown", function (e) {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        arrastre = { x: e.clientX, inicio: vista.scrollLeft };
+        vista.classList.add("arrastrando");
+        vista.setPointerCapture(e.pointerId);
+      });
+      vista.addEventListener("pointermove", function (e) {
+        if (!arrastre) return;
+        vista.scrollLeft = arrastre.inicio - (e.clientX - arrastre.x);
+      });
+      function soltar() {
+        arrastre = null;
+        vista.classList.remove("arrastrando");
+      }
+      vista.addEventListener("pointerup", soltar);
+      vista.addEventListener("pointercancel", soltar);
+
+      var inicioScroll = null;
+      vista.addEventListener("scroll", function () {
+        if (inicioScroll === null) { inicioScroll = vista.scrollLeft; return; }
+        if (Math.abs(vista.scrollLeft - inicioScroll) > 30) pista.classList.add("oculta");
+      }, { passive: true });
+
+      window.addEventListener("resize", centrar);
+
+      var desdeEnlace = espacios.map(function (e) { return e.id; }).indexOf(location.hash.slice(1));
+      mostrar(desdeEnlace >= 0 ? desdeEnlace : 0);
+      if (foto.complete && foto.naturalWidth) centrar();
+
+      // Precarga los demás espacios para que el cambio sea inmediato.
+      window.addEventListener("load", function () {
+        espacios.forEach(function (e) { var img = new Image(); img.src = e.foto; });
+      });
+    })();
+  </script>
+</body>
+</html>
