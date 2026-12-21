@@ -324,6 +324,7 @@ function ponerModo(nuevo, destino) {
     escena.background = fondoNormal;
     orbita.enabled = false;
     const e = destino || ESPACIO_POR_ID[activo] || ESPACIO_POR_ID.sala;
+    paradaFija = true;
     pos.set(e.vista.x, OJO, e.vista.z);
     giro = e.vista.giro;
     inclinacion = -0.06;
