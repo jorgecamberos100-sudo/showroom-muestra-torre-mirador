@@ -474,6 +474,191 @@
       letter-spacing: -0.005em;
     }
 
+    /* ---------- Barra fija ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.78);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--hairline-suave);
+    }
+
+    .nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+    }
+
+    .nav-marca {
+      color: var(--porcelana);
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.86rem;
+    }
+
+    .nav-links a {
+      color: var(--ash);
+    }
+
+    .nav-links a:hover {
+      color: var(--porcelana);
+    }
+
+    .nav .btn {
+      min-height: 36px;
+      padding: 0 18px;
+      font-size: 0.86rem;
+    }
+
+    html {
+      scroll-padding-top: 72px;
+    }
+
+    /* ---------- Portada: acciones ---------- */
+    .hero-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn-secundario {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--porcelana);
+    }
+
+    .btn-secundario:hover,
+    .btn-secundario:focus-visible {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ---------- Datos clave ---------- */
+    .datos {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 56px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--hairline-suave);
+      border-bottom: 1px solid var(--hairline-suave);
+    }
+
+    .datos li {
+      padding: 26px 12px;
+      text-align: center;
+    }
+
+    .datos li + li {
+      border-left: 1px solid var(--hairline-suave);
+    }
+
+    .dato-valor {
+      display: block;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .dato-texto {
+      display: block;
+      margin-top: 4px;
+      color: var(--ash);
+      font-size: 0.82rem;
+    }
+
+    /* ---------- Renders que abren el recorrido ---------- */
+    .render a {
+      display: block;
+      color: inherit;
+    }
+
+    .render .media img {
+      transition: transform 0.5s ease;
+    }
+
+    .render a:hover .media img {
+      transform: scale(1.03);
+    }
+
+    .render figcaption span {
+      color: var(--enlace);
+    }
+
+    /* ---------- Filtro de disponibilidad ---------- */
+    .filtros {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .filtros button {
+      min-height: 38px;
+      padding: 0 16px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radio-pill);
+      background: transparent;
+      color: var(--porcelana);
+      font-family: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .filtros button[aria-pressed="true"] {
+      border-color: var(--porcelana);
+      background: var(--porcelana);
+      color: var(--obsidian);
+    }
+
+    .tabla tbody tr[hidden] {
+      display: none;
+    }
+
+    .qr-card small {
+      display: block;
+      margin-top: 2px;
+      color: var(--ash);
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+
+    .qr-frame img {
+      image-rendering: pixelated;
+    }
+
+    /* ---------- Cierre ---------- */
+    .cta .wrap {
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .cta-texto {
+      max-width: 46ch;
+      color: var(--ash);
+    }
+
+    .cta .btn {
+      margin-top: 10px;
+    }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 900px) {
       .renders-grid {
@@ -488,6 +673,10 @@
 
       .recorrido-card .btn {
         width: 100%;
+      }
+
+      .nav-links {
+        display: none;
       }
     }
 
@@ -519,6 +708,25 @@
 
       .qr-grid {
         grid-template-columns: minmax(0, 1fr);
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      .datos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 40px;
+      }
+
+      .datos li:nth-child(3) {
+        border-left: 0;
+      }
+
+      .datos li:nth-child(n + 3) {
+        border-top: 1px solid var(--hairline-suave);
+      }
+
+      .hero-acciones .btn {
+        flex: 1 1 100%;
       }
 
       .cta {
@@ -638,17 +846,39 @@
     <p><strong>MUESTRA / DEMOSTRACIÓN</strong> — proyecto ficticio, no es un cliente real</p>
   </div>
 
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-marca" href="#">Torre Mirador</a>
+      <ul class="nav-links">
+        <li><a href="#titulo-recorrido">Recorrido</a></li>
+        <li><a href="#titulo-renders">Espacios</a></li>
+        <li><a href="#titulo-disponibilidad">Disponibilidad</a></li>
+      </ul>
+      <a class="btn" href="#contacto">Agenda tu visita</a>
+    </div>
+  </header>
+
   <main>
 
     <section class="hero">
       <div class="wrap">
         <div class="hero-texto">
           <h1>Torre Mirador</h1>
-          <p class="hero-sub">Departamento de 2 recámaras · 78 m² · Tijuana, B.C.</p>
+          <p class="hero-sub">Departamentos de 2 recámaras, de 72 a 82 m², con vista a la ciudad · Tijuana, B.C.</p>
+          <div class="hero-acciones">
+            <a class="btn" href="#titulo-disponibilidad">Ver disponibilidad</a>
+            <a class="btn btn-secundario" href="recorrido.html">Abrir el recorrido</a>
+          </div>
         </div>
         <div class="media hero-media">
           <img src="assets/render-sala.jpg" alt="Sala de Torre Mirador, render de muestra" fetchpriority="high">
         </div>
+        <ul class="datos" aria-label="Datos del proyecto">
+          <li><span class="dato-valor">2</span><span class="dato-texto">recámaras</span></li>
+          <li><span class="dato-valor">72–82 m²</span><span class="dato-texto">por departamento</span></li>
+          <li><span class="dato-valor">$2.45 M</span><span class="dato-texto">precio desde (MXN)</span></li>
+          <li><span class="dato-valor" id="dato-disponibles">5</span><span class="dato-texto">disponibles</span></li>
+        </ul>
       </div>
     </section>
 
@@ -667,26 +897,32 @@
     <section class="seccion" aria-labelledby="titulo-renders">
       <div class="wrap">
         <div class="seccion-head">
-          <h2 id="titulo-renders">Renders</h2>
+          <h2 id="titulo-renders">Espacios</h2>
         </div>
         <div class="renders-grid">
           <figure class="render">
-            <div class="media">
-              <img src="assets/render-sala.jpg" alt="Sala — render de muestra" loading="lazy">
-            </div>
-            <figcaption>Sala</figcaption>
+            <a href="recorrido.html#sala">
+              <div class="media">
+                <img src="assets/render-sala.jpg" alt="Sala — render de muestra" loading="lazy">
+              </div>
+              <figcaption>Sala · <span>Ver en el recorrido</span></figcaption>
+            </a>
           </figure>
           <figure class="render">
-            <div class="media">
-              <img src="assets/render-recamara.jpg" alt="Recámara principal — render de muestra" loading="lazy">
-            </div>
-            <figcaption>Recámara principal</figcaption>
+            <a href="recorrido.html#recamara">
+              <div class="media">
+                <img src="assets/render-recamara.jpg" alt="Recámara principal — render de muestra" loading="lazy">
+              </div>
+              <figcaption>Recámara principal · <span>Ver en el recorrido</span></figcaption>
+            </a>
           </figure>
           <figure class="render">
-            <div class="media">
-              <img src="assets/render-cocina.jpg" alt="Cocina — render de muestra" loading="lazy">
-            </div>
-            <figcaption>Cocina</figcaption>
+            <a href="recorrido.html#cocina">
+              <div class="media">
+                <img src="assets/render-cocina.jpg" alt="Cocina — render de muestra" loading="lazy">
+              </div>
+              <figcaption>Cocina · <span>Ver en el recorrido</span></figcaption>
+            </a>
           </figure>
         </div>
         <p class="nota-ia">Renders conceptuales de muestra (generados con IA)</p>
@@ -697,6 +933,10 @@
       <div class="wrap">
         <div class="seccion-head">
           <h2 id="titulo-disponibilidad">Disponibilidad</h2>
+        </div>
+        <div class="filtros" role="group" aria-label="Filtrar departamentos">
+          <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filtro="Disponible" aria-pressed="false">Solo disponibles</button>
         </div>
         <div class="tabla-wrap">
           <table class="tabla">
@@ -711,7 +951,7 @@
                 <th scope="col">Estatus</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="unidades">
               <tr id="unidad-tm-101">
                 <td class="celda-unidad" data-label="Unidad">TM-101</td>
                 <td data-label="Piso">1</td>
@@ -792,26 +1032,28 @@
             <div class="qr-frame">
               <img src="assets/qr-general.png" alt="Código QR de la página del proyecto" loading="lazy">
             </div>
-            <figcaption>Página del proyecto</figcaption>
+            <figcaption>Página del proyecto<small>Todo Torre Mirador</small></figcaption>
           </figure>
           <figure class="qr-card">
             <div class="qr-frame">
               <img src="assets/qr-102.png" alt="Código QR de la unidad TM-102" loading="lazy">
             </div>
-            <figcaption>Unidad TM-102</figcaption>
+            <figcaption>Unidad TM-102<small>Piso 1 · 78 m² · Disponible</small></figcaption>
           </figure>
           <figure class="qr-card">
             <div class="qr-frame">
               <img src="assets/qr-308.png" alt="Código QR de la unidad TM-308" loading="lazy">
             </div>
-            <figcaption>Unidad TM-308</figcaption>
+            <figcaption>Unidad TM-308<small>Piso 3 · 82 m² · Disponible</small></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="seccion band cta" aria-label="Solicitar información">
+    <section class="seccion band cta" id="contacto" aria-labelledby="titulo-contacto">
       <div class="wrap">
+        <h2 id="titulo-contacto">Agenda tu visita</h2>
+        <p class="cta-texto">Cuéntanos qué departamento te interesa y te contactamos para mostrártelo.</p>
         <a class="btn btn-grande" href="mailto:contacto@vitrinadigital.lat?subject=Información%20Torre%20Mirador%20(muestra)">Solicitar información</a>
       </div>
     </section>
@@ -824,5 +1066,28 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var filas = Array.prototype.slice.call(document.querySelectorAll("#unidades tr"));
+      var botones = Array.prototype.slice.call(document.querySelectorAll(".filtros button"));
+      function estatus(fila) {
+        var celda = fila.querySelector('[data-label="Estatus"]');
+        return celda ? celda.textContent.trim() : "";
+      }
+      var dato = document.getElementById("dato-disponibles");
+      if (dato) {
+        dato.textContent = String(filas.filter(function (f) { return estatus(f) === "Disponible"; }).length);
+      }
+      botones.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          var filtro = boton.getAttribute("data-filtro");
+          botones.forEach(function (b) { b.setAttribute("aria-pressed", b === boton ? "true" : "false"); });
+          filas.forEach(function (f) {
+            f.hidden = filtro !== "todos" && estatus(f) !== filtro;
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
